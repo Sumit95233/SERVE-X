@@ -10,7 +10,12 @@ import {
 } from '../services/razorpay.service.js';
 import { sendNotification, createAuditLog } from '../services/notification.service.js';
 import { sendDonationThankYouEmail } from '../services/emailService.js';
-import { generateReceiptPdfBuffer } from '../services/pdfReceipt.service.js';
+import {
+  generateReceiptPdfBuffer,
+  numberToWordsINR,
+  getQuoteForDonation,
+  computeReceiptHash,
+} from '../services/pdfReceipt.service.js';
 
 export const createOrder = async (req, res, next) => {
   try {
@@ -217,12 +222,10 @@ export const verifyPayment = async (req, res, next) => {
       },
     });
 
-    // Dispatch verified thank-you email with attached official 80G PDF receipt
-    try {
-      await sendDonationThankYouEmail(donation._id);
-    } catch (emailErr) {
+    // Dispatch verified thank-you email asynchronously via pooled SMTP (never stalls donor checkout UI)
+    sendDonationThankYouEmail(donation._id).catch((emailErr) => {
       console.error('[Async Email Delivery Notice]', emailErr?.message || emailErr);
-    }
+    });
 
     res.json({
       success: true,
@@ -233,6 +236,7 @@ export const verifyPayment = async (req, res, next) => {
         amount: donation.amount,
         status: donation.paymentStatus,
         donorName: donation.donorName,
+        emailDeliveryStatus: donation.emailDeliveryStatus || 'pending',
         createdAt: donation.createdAt,
       },
     });
@@ -285,12 +289,10 @@ export const handleWebhook = async (req, res, next) => {
           $inc: { amountRaised: donation.amount, donorCount: 1 },
         });
 
-        // Dispatch verified thank-you email with attached official 80G PDF receipt
-        try {
-          await sendDonationThankYouEmail(donation._id);
-        } catch (emailErr) {
+        // Dispatch verified thank-you email asynchronously via pooled SMTP
+        sendDonationThankYouEmail(donation._id).catch((emailErr) => {
           console.error('[Webhook Async Email Notice]', emailErr?.message || emailErr);
-        }
+        });
       }
     }
 
@@ -341,7 +343,7 @@ export const getReceipt = async (req, res, next) => {
     const { receiptNumber } = req.params;
     const donation = await MonetaryDonation.findOne({ receiptNumber })
       .populate('campaignId', 'title causeCategory')
-      .populate('ngoId', 'organizationName registrationNumber address city state pincode contactPerson email phone');
+      .populate('ngoId', 'userId organizationName registrationNumber address city state pincode contactPerson email phone');
 
     if (!donation) {
       return res.status(404).json({
@@ -379,14 +381,124 @@ export const getReceipt = async (req, res, next) => {
         receiptNumber: donation.receiptNumber,
         donationDate: donation.createdAt,
         amount: donation.amount,
+        amountInWords: numberToWordsINR(donation.amount),
+        taxDeductionAmount: Math.round(Number(donation.amount || 0) * 0.5),
         currency: donation.currency,
         paymentStatus: donation.paymentStatus,
+        razorpayOrderId: donation.razorpayOrderId,
         razorpayPaymentId: donation.razorpayPaymentId,
         donorName: donation.isAnonymous ? 'Anonymous Donor' : donation.donorName,
         donorEmail: donation.donorEmail,
+        donorPhone: donation.donorPhone || '',
+        donorMessage: donation.donorMessage || '',
+        emailDeliveryStatus: donation.emailDeliveryStatus || 'pending',
+        emailSentAt: donation.emailSentAt || null,
+        emailError: donation.emailDeliveryStatus === 'failed' ? donation.emailError || 'Delivery failed' : null,
+        verificationHash: computeReceiptHash(donation),
+        quote: getQuoteForDonation(donation),
         campaign: donation.campaignId,
         ngo: donation.ngoId,
         taxExemptionNote: 'Eligible for 50% tax exemption under Section 80G of the Income Tax Act (where applicable).',
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const resendReceiptEmail = async (req, res, next) => {
+  try {
+    const { receiptNumber } = req.params;
+    const donation = await MonetaryDonation.findOne({ receiptNumber })
+      .populate('ngoId', 'userId organizationName');
+
+    if (!donation) {
+      return res.status(404).json({
+        success: false,
+        message: 'Receipt not found',
+        code: 'RECEIPT_NOT_FOUND',
+      });
+    }
+
+    if (donation.paymentStatus !== 'successful') {
+      return res.status(400).json({
+        success: false,
+        message: 'Receipt email can only be sent for verified payments',
+        code: 'PAYMENT_NOT_VERIFIED',
+      });
+    }
+
+    // Mirror receipt access control so third parties cannot trigger spam to another donor's email
+    if (donation.donorId) {
+      if (!req.user) {
+        return res.status(401).json({
+          success: false,
+          message: 'Authentication required to resend this receipt',
+          code: 'UNAUTHORIZED',
+        });
+      }
+      const isOwner = String(req.user._id) === String(donation.donorId);
+      const isAdmin = req.user.role === 'admin';
+      const isNgo =
+        req.user.role === 'ngo' &&
+        donation.ngoId &&
+        String(req.user._id) === String(donation.ngoId.userId);
+
+      if (!isOwner && !isAdmin && !isNgo) {
+        return res.status(403).json({
+          success: false,
+          message: 'Not authorized to resend this receipt',
+          code: 'UNAUTHORIZED_RECEIPT_ACCESS',
+        });
+      }
+    }
+
+    // Friendly 30-second cooldown when already successfully sent
+    if (
+      donation.emailDeliveryStatus === 'sent' &&
+      donation.emailSentAt &&
+      Date.now() - new Date(donation.emailSentAt).getTime() < 30000
+    ) {
+      const waitSec = Math.ceil((30000 - (Date.now() - new Date(donation.emailSentAt).getTime())) / 1000);
+      return res.status(429).json({
+        success: false,
+        message: `Receipt was just emailed! Please wait ${waitSec}s or check your inbox/spam folder.`,
+        code: 'RESEND_COOLDOWN',
+        data: {
+          emailDeliveryStatus: donation.emailDeliveryStatus,
+          emailSentAt: donation.emailSentAt,
+        },
+      });
+    }
+
+    const result = await sendDonationThankYouEmail(donation._id, { forceResend: true });
+    const refreshed = await MonetaryDonation.findById(donation._id).select(
+      'emailDeliveryStatus emailSentAt emailError donorEmail'
+    );
+
+    if (!result.success) {
+      return res.status(502).json({
+        success: false,
+        message: `Could not deliver email right now: ${result.reason || 'SMTP error'}`,
+        code: 'EMAIL_DELIVERY_FAILED',
+        data: {
+          emailDeliveryStatus: refreshed?.emailDeliveryStatus || 'failed',
+          emailError: refreshed?.emailError || result.reason,
+        },
+      });
+    }
+
+    res.json({
+      success: true,
+      message:
+        result.status === 'simulated'
+          ? 'Email simulated (SMTP not configured on server).'
+          : `Official 80G PDF receipt re-sent to ${refreshed?.donorEmail || donation.donorEmail}!`,
+      data: {
+        emailDeliveryStatus: refreshed?.emailDeliveryStatus || result.status,
+        emailSentAt: refreshed?.emailSentAt || new Date(),
+        emailError: null,
+        pdfSizeKb: result.pdfSizeKb,
       },
     });
   } catch (err) {
@@ -477,7 +589,7 @@ export const downloadReceiptPdf = async (req, res, next) => {
     const { receiptNumber } = req.params;
     const donation = await MonetaryDonation.findOne({ receiptNumber })
       .populate('campaignId', 'title causeCategory')
-      .populate('ngoId', 'organizationName registrationNumber address city state pincode contactPerson email phone');
+      .populate('ngoId', 'userId organizationName registrationNumber address city state pincode contactPerson email phone');
 
     if (!donation) {
       return res.status(404).json({

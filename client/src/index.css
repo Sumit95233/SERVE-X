@@ -170,3 +170,33 @@ img, svg, video, canvas {
   box-shadow: 0 10px 24px rgba(7, 84, 154, 0.6) !important;
 }
 
+/* Clean print layout exclusively for Official 80G Donation Receipt Modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-receipt,
+  .printable-receipt * {
+    visibility: visible;
+  }
+  .receipt-modal-backdrop {
+    position: static !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+  .printable-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+

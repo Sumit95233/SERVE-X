@@ -5,6 +5,7 @@ import {
   handleWebhook,
   getDonationHistory,
   getReceipt,
+  resendReceiptEmail,
   downloadReceiptPdf,
   getNgoReceivedDonations,
 } from '../controllers/payment.controller.js';
@@ -21,6 +22,7 @@ router.post('/webhook', handleWebhook);
 router.get('/history', authenticate, getDonationHistory);
 router.get('/ngo-donations', authenticate, roleGuard('ngo'), getNgoReceivedDonations);
 router.get('/:receiptNumber/receipt', optionalAuthenticate, getReceipt);
+router.post('/:receiptNumber/resend-email', optionalAuthenticate, resendReceiptEmail);
 router.get('/:receiptNumber/pdf', optionalAuthenticate, downloadReceiptPdf);
 
 export default router;
