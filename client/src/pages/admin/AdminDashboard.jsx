@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
 import {
@@ -19,11 +19,7 @@ export const AdminDashboard = () => {
   const [pendingCampaigns, setPendingCampaigns] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchAdminOverview();
-  }, []);
-
-  const fetchAdminOverview = async () => {
+  const fetchAdminOverview = useCallback(async () => {
     setLoading(true);
     try {
       const [statsRes, ngosRes, campsRes] = await Promise.all([
@@ -40,12 +36,16 @@ export const AdminDashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchAdminOverview();
+  }, [fetchAdminOverview]);
 
   if (loading) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center">
-        <LoadingSpinner message="Loading administrative command console..." />
+        <LoadingSpinner message="Loading administrative console..." />
       </div>
     );
   }
@@ -54,9 +54,8 @@ export const AdminDashboard = () => {
     <div className="min-h-screen bg-[#F4F7FB] py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
         {/* Executive Midnight Command Hero */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white p-6 sm:p-8 border border-white/10 shadow-xl sx-fade-up">
-          <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
-          <div className="absolute -top-20 right-0 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white p-6 sm:p-8 border border-white/10 shadow-lg">
+          <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
 
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div>
@@ -75,14 +74,14 @@ export const AdminDashboard = () => {
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <Link
                 to="/admin/ngos"
-                className="sx-shimmer-btn px-4 py-2.5 bg-[#07549A] hover:bg-[#0A68BD] text-white text-xs font-extrabold rounded-xl shadow-md transition inline-flex items-center gap-1.5"
+                className="px-4 py-2.5 bg-[#07549A] hover:bg-[#06457E] text-white text-xs font-extrabold rounded-xl shadow-sm transition-colors inline-flex items-center gap-1.5"
               >
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Review NGOs ({pendingNgos.length})</span>
               </Link>
               <Link
                 to="/admin/campaigns"
-                className="sx-shimmer-btn px-4 py-2.5 bg-[#059669] hover:bg-[#047857] text-white text-xs font-extrabold rounded-xl shadow-md transition inline-flex items-center gap-1.5"
+                className="px-4 py-2.5 bg-[#059669] hover:bg-[#047857] text-white text-xs font-extrabold rounded-xl shadow-sm transition-colors inline-flex items-center gap-1.5"
               >
                 <Flame className="w-3.5 h-3.5" />
                 <span>Campaigns ({pendingCampaigns.length})</span>
@@ -92,7 +91,7 @@ export const AdminDashboard = () => {
         </div>
 
         {/* 4 Metric Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sx-fade-up sx-delay-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="sx-card sx-card-emerald rounded-2xl p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Verified NGOs</span>
@@ -141,8 +140,7 @@ export const AdminDashboard = () => {
         </div>
 
         {/* Review Queues Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sx-fade-up sx-delay-2">
-          {/* Pending NGO Queue */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs">
             <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
               <h3 className="font-extrabold text-sm text-[#0B1F33] flex items-center gap-2">
@@ -163,7 +161,7 @@ export const AdminDashboard = () => {
                 {pendingNgos.map((ngo) => (
                   <div
                     key={ngo._id}
-                    className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/70 flex items-center justify-between gap-3 text-xs hover:bg-amber-50 transition"
+                    className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/70 flex items-center justify-between gap-3 text-xs hover:bg-amber-50 transition-colors"
                   >
                     <div className="min-w-0">
                       <h4 className="font-bold text-[#0B1F33] truncate">{ngo.organizationName}</h4>
@@ -173,7 +171,7 @@ export const AdminDashboard = () => {
                     </div>
                     <Link
                       to="/admin/ngos"
-                      className="shrink-0 px-3.5 py-2 bg-[#07549A] text-white font-bold rounded-xl hover:bg-[#0B1F33] transition text-xs"
+                      className="shrink-0 px-3.5 py-2 bg-[#07549A] text-white font-bold rounded-xl hover:bg-[#0B1F33] transition-colors text-xs"
                     >
                       Audit &amp; Verify
                     </Link>
@@ -183,7 +181,6 @@ export const AdminDashboard = () => {
             )}
           </div>
 
-          {/* Pending Campaigns Queue */}
           <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs">
             <div className="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
               <h3 className="font-extrabold text-sm text-[#0B1F33] flex items-center gap-2">
@@ -204,7 +201,7 @@ export const AdminDashboard = () => {
                 {pendingCampaigns.map((camp) => (
                   <div
                     key={camp._id}
-                    className="p-4 rounded-2xl bg-sky-50/50 border border-sky-200/70 flex items-center justify-between gap-3 text-xs hover:bg-sky-50 transition"
+                    className="p-4 rounded-2xl bg-sky-50/50 border border-sky-200/70 flex items-center justify-between gap-3 text-xs hover:bg-sky-50 transition-colors"
                   >
                     <div className="min-w-0">
                       <h4 className="font-bold text-[#0B1F33] truncate">{camp.title}</h4>
@@ -214,7 +211,7 @@ export const AdminDashboard = () => {
                     </div>
                     <Link
                       to="/admin/campaigns"
-                      className="shrink-0 px-3.5 py-2 bg-[#059669] text-white font-bold rounded-xl hover:bg-[#047857] transition text-xs"
+                      className="shrink-0 px-3.5 py-2 bg-[#059669] text-white font-bold rounded-xl hover:bg-[#047857] transition-colors text-xs"
                     >
                       Approve
                     </Link>

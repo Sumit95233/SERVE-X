@@ -18,6 +18,7 @@ import {
 import { ImpactScoreCard } from '../../components/donor/ImpactScoreCard';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { ReceiptModal } from '../../components/common/ReceiptModal';
+import toast from 'react-hot-toast';
 
 export const DonorDashboard = () => {
   const { user } = useAuth();
@@ -88,23 +89,33 @@ export const DonorDashboard = () => {
     fetchDonorData();
   }, []);
 
-  const openReceipt = (donation) => {
-    const receiptData = {
+  const openReceipt = async (donation) => {
+    if (donation.receiptNumber) {
+      try {
+        const res = await api.get(`/payments/${encodeURIComponent(donation.receiptNumber)}/receipt`);
+        if (res.data?.success && res.data.data) {
+          setSelectedReceipt(res.data.data);
+          setIsReceiptOpen(true);
+          return;
+        }
+      } catch {
+        toast.error('Could not load live receipt status, showing saved copy.');
+      }
+    }
+    setSelectedReceipt({
       receiptNumber: donation.receiptNumber || `REC-${donation._id.substring(18).toUpperCase()}`,
-      donorName: donation.isAnonymous ? 'Anonymous Supporter' : (donation.donorId?.fullName || user?.fullName || 'Valued Donor'),
-      donorEmail: donation.donorId?.email || user?.email || '',
+      donorName: donation.isAnonymous ? 'Anonymous Donor' : (donation.donorName || user?.fullName || 'Valued Donor'),
+      donorEmail: donation.donorEmail || user?.email || '',
+      donorPhone: donation.donorPhone || '',
+      donorMessage: donation.donorMessage || '',
       amount: donation.amount,
-      campaignTitle: donation.campaignId?.title || 'General Relief Fund',
-      ngoName: donation.ngoId?.organizationName || 'Verified Partner NGO',
-      ngoAddress: donation.ngoId?.address || 'Connaught Place, New Delhi 110001',
-      ngoPan: donation.ngoId?.panNumber || 'AAATE1234F',
-      ngoRegistration: donation.ngoId?.registrationNumber || 'DEL-10492-2021',
-      paymentId: donation.razorpayPaymentId || `pay_${donation._id.substring(10)}`,
+      campaign: donation.campaignId || { title: 'Verified Relief Fund' },
+      ngo: donation.ngoId || { organizationName: 'Verified Partner NGO' },
+      razorpayOrderId: donation.razorpayOrderId || '',
+      razorpayPaymentId: donation.razorpayPaymentId || 'Verified',
       donationDate: donation.createdAt,
-      paymentMethod: donation.paymentMethod || 'Online (Razorpay / UPI / Card)',
-      is80GEligible: true,
-    };
-    setSelectedReceipt(receiptData);
+      emailDeliveryStatus: donation.emailDeliveryStatus || 'pending',
+    });
     setIsReceiptOpen(true);
   };
 
@@ -153,14 +164,12 @@ export const DonorDashboard = () => {
   return (
     <div className="space-y-6">
       {/* 1. Executive Midnight-Navy Welcome Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] rounded-3xl p-6 sm:p-8 min-h-[196px] text-white shadow-xl shadow-slate-950/15 border border-white/10 flex flex-col justify-between sx-fade-up">
-        <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
-        <div className="absolute -top-20 right-10 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
-        <div className="absolute -bottom-24 left-1/3 w-72 h-72 bg-sky-400/15 rounded-full blur-3xl pointer-events-none sx-float-alt" />
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] rounded-3xl p-6 sm:p-8 min-h-[192px] text-white shadow-lg border border-white/10 flex flex-col justify-between">
+        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
 
         <div className="max-w-2xl relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-widest mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             <span>Donor Impact Workspace</span>
           </div>
           <h1 className="text-2xl sm:text-[32px] font-black text-white tracking-tight leading-tight mb-2">
@@ -174,7 +183,7 @@ export const DonorDashboard = () => {
         <div className="mt-6 relative z-10 flex flex-wrap items-center gap-2.5">
           <Link
             to="/donor/donate-items"
-            className="sx-shimmer-btn inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white rounded-xl text-xs font-extrabold transition shadow-md shadow-emerald-950/30 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#059669] hover:bg-[#047857] text-white rounded-xl text-xs font-extrabold transition-colors shadow-sm"
           >
             <PackagePlus className="w-4 h-4" />
             <span>Donate Items</span>
@@ -182,7 +191,7 @@ export const DonorDashboard = () => {
 
           <Link
             to="/campaigns"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold transition backdrop-blur-md hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold transition-colors"
           >
             <HeartHandshake className="w-4 h-4 text-emerald-300" />
             <span>Support Campaigns</span>
@@ -190,7 +199,7 @@ export const DonorDashboard = () => {
 
           <Link
             to="/donor/impact"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold transition backdrop-blur-md hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold transition-colors"
           >
             <Heart className="w-4 h-4 text-sky-300" />
             <span>View My Impact</span>
@@ -206,7 +215,7 @@ export const DonorDashboard = () => {
       />
 
       {/* 3. Four Contribution KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sx-fade-up sx-delay-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Card 1: Total Contributed */}
         <div className="sx-card rounded-2xl p-5 min-h-[142px] flex flex-col justify-between">
           <div className="flex items-center justify-between">

@@ -44,7 +44,7 @@ export const createRazorpayOrder = async ({ amount, currency = 'INR', receipt })
     }
   }
 
-  // Simulated order for seamless local testing without blocking on live Razorpay merchant accounts
+  // Simulated order for local/demo testing without live Razorpay merchant credentials
   const testOrderId = `order_${crypto.randomBytes(8).toString('hex')}`;
   return {
     id: testOrderId,
@@ -60,14 +60,13 @@ export const verifyPaymentSignature = ({ razorpayOrderId, razorpayPaymentId, raz
     return false;
   }
 
-  // Check if simulated test mode signature or test credentials in use
-  if (
+  const isSimulatedSig =
     razorpaySignature === 'simulated_test_signature' ||
-    razorpaySignature?.startsWith('simulated_test_signature') ||
-    keyId?.includes('test') ||
-    keySecret?.includes('test')
-  ) {
-    return true;
+    String(razorpaySignature).startsWith('simulated_test_signature');
+
+  // Allow simulated checkout signatures only outside strict production (or if explicitly opted in)
+  if (isSimulatedSig) {
+    return process.env.NODE_ENV !== 'production' || process.env.ALLOW_SIMULATED_PAYMENTS === 'true';
   }
 
   try {
@@ -77,7 +76,12 @@ export const verifyPaymentSignature = ({ razorpayOrderId, razorpayPaymentId, raz
       .update(text)
       .digest('hex');
 
-    return expectedSignature === razorpaySignature;
+    const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+    const receivedBuf = Buffer.from(String(razorpaySignature), 'utf8');
+    if (expectedBuf.length !== receivedBuf.length) {
+      return false;
+    }
+    return crypto.timingSafeEqual(expectedBuf, receivedBuf);
   } catch (err) {
     console.error('[Signature Verification Error]', err);
     return false;
@@ -91,7 +95,12 @@ export const verifyWebhookSignature = (rawBody, signature) => {
       .createHmac('sha256', webhookSecret)
       .update(rawBody)
       .digest('hex');
-    return expected === signature;
+    const expectedBuf = Buffer.from(expected, 'utf8');
+    const receivedBuf = Buffer.from(String(signature), 'utf8');
+    if (expectedBuf.length !== receivedBuf.length) {
+      return false;
+    }
+    return crypto.timingSafeEqual(expectedBuf, receivedBuf);
   } catch (err) {
     console.error('[Webhook Signature Error]', err);
     return false;

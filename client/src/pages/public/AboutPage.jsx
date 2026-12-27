@@ -18,10 +18,9 @@ export const AboutPage = () => {
     <div className="min-h-screen bg-[#F4F7FB]">
       {/* Executive Midnight Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white py-20 sm:py-24">
-        <div className="absolute inset-0 sx-hero-grid opacity-50 pointer-events-none" />
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 sx-fade-up">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="inline-flex items-center gap-2 text-[11px] font-extrabold text-emerald-300 uppercase tracking-widest bg-emerald-500/15 border border-emerald-400/35 px-4 py-1.5 rounded-full">
             <Heart className="w-3.5 h-3.5 fill-emerald-300" />
             Our Mission &amp; Story
@@ -85,7 +84,7 @@ export const AboutPage = () => {
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 to="/campaigns"
-                className="sx-shimmer-btn inline-flex items-center gap-2 px-5 py-3 bg-[#07549A] hover:bg-[#0B1F33] text-white font-bold text-xs rounded-xl shadow-sm transition"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#07549A] hover:bg-[#0B1F33] text-white font-bold text-xs rounded-xl shadow-sm transition-colors"
               >
                 <span>Explore Campaigns</span>
                 <ArrowRight className="w-4 h-4" />

@@ -16,6 +16,7 @@ import {
   getQuoteForDonation,
   computeReceiptHash,
 } from '../services/pdfReceipt.service.js';
+import { escapeRegex } from '../utils/regex.js';
 
 export const createOrder = async (req, res, next) => {
   try {
@@ -375,6 +376,21 @@ export const getReceipt = async (req, res, next) => {
       }
     }
 
+    const safeNgo = donation.ngoId
+      ? {
+          _id: donation.ngoId._id,
+          organizationName: donation.ngoId.organizationName,
+          registrationNumber: donation.ngoId.registrationNumber,
+          address: donation.ngoId.address,
+          city: donation.ngoId.city,
+          state: donation.ngoId.state,
+          pincode: donation.ngoId.pincode,
+          contactPerson: donation.ngoId.contactPerson,
+          email: donation.ngoId.email,
+          phone: donation.ngoId.phone,
+        }
+      : null;
+
     res.json({
       success: true,
       data: {
@@ -397,7 +413,7 @@ export const getReceipt = async (req, res, next) => {
         verificationHash: computeReceiptHash(donation),
         quote: getQuoteForDonation(donation),
         campaign: donation.campaignId,
-        ngo: donation.ngoId,
+        ngo: safeNgo,
         taxExemptionNote: 'Eligible for 50% tax exemption under Section 80G of the Income Tax Act (where applicable).',
       },
     });
@@ -532,11 +548,12 @@ export const getNgoReceivedDonations = async (req, res, next) => {
       query.campaignId = null;
     }
 
-    if (search) {
+    if (search && search.trim()) {
+      const safeSearch = escapeRegex(search.trim());
       query.$or = [
-        { donorName: { $regex: search, $options: 'i' } },
-        { receiptNumber: { $regex: search, $options: 'i' } },
-        { donorEmail: { $regex: search, $options: 'i' } },
+        { donorName: { $regex: safeSearch, $options: 'i' } },
+        { receiptNumber: { $regex: safeSearch, $options: 'i' } },
+        { donorEmail: { $regex: safeSearch, $options: 'i' } },
       ];
     }
 

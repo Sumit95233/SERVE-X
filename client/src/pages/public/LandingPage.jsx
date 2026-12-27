@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
 import { useAuth } from '../../context/AuthContext';
@@ -30,64 +30,35 @@ import {
 } from 'lucide-react';
 import { StatusBadge } from '../../components/common/StatusBadge';
 
-// Smooth GPU-friendly animated counter for live stats
-const AnimatedNumber = ({ value, suffix = '+' }) => {
-  const [display, setDisplay] = useState(0);
-  const rafRef = useRef(null);
-
-  useEffect(() => {
-    const target = Math.max(0, Number(value) || 0);
-    const start = performance.now();
-    const duration = 900;
-
-    const tick = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(target * eased));
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      }
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [value]);
-
-  return (
-    <span className="tabular-nums">
-      {display.toLocaleString('en-IN')}
-      {suffix}
-    </span>
-  );
-};
-
 export const LandingPage = () => {
   const { user, isAuthenticated } = useAuth();
   const [featuredNgos, setFeaturedNgos] = useState([]);
   const [urgentRequirements, setUrgentRequirements] = useState([]);
   const [activeCampaigns, setActiveCampaigns] = useState([]);
   const [platformStats, setPlatformStats] = useState({
-    verifiedNgos: 5,
-    successfulDonations: 24,
-    peopleSupported: 148,
+    verifiedNgos: 0,
+    successfulDonations: 0,
+    peopleSupported: 0,
   });
   const [loading, setLoading] = useState(true);
   const [faqOpen, setFaqOpen] = useState(0);
 
   useEffect(() => {
+    let active = true;
     const fetchLandingData = async () => {
       try {
+        // Single parallel batch — zero sequential waterfall
         const [ngosRes, reqsRes, campaignsRes, statsRes] = await Promise.all([
           api.get('/ngos?limit=4'),
-          api.get('/requirements?limit=4&urgency=urgent'),
+          api.get('/requirements?limit=4'),
           api.get('/campaigns?limit=3'),
           api.get('/stats').catch(() => null),
         ]);
 
+        if (!active) return;
+
         if (ngosRes.data?.success) {
-          setFeaturedNgos(ngosRes.data.data);
+          setFeaturedNgos(ngosRes.data.data || []);
           if (ngosRes.data.summary?.totalVerifiedNgos) {
             setPlatformStats((prev) => ({
               ...prev,
@@ -96,25 +67,25 @@ export const LandingPage = () => {
           }
         }
         if (reqsRes.data?.success) {
-          if (reqsRes.data.data.length < 4) {
-            const allReqs = await api.get('/requirements?limit=4');
-            setUrgentRequirements(allReqs.data.data || []);
-          } else {
-            setUrgentRequirements(reqsRes.data.data);
-          }
+          setUrgentRequirements(reqsRes.data.data || []);
         }
-        if (campaignsRes.data?.success) setActiveCampaigns(campaignsRes.data.data);
+        if (campaignsRes.data?.success) {
+          setActiveCampaigns(campaignsRes.data.data || []);
+        }
         if (statsRes?.data?.success && statsRes.data.data) {
           setPlatformStats(statsRes.data.data);
         }
       } catch (err) {
         console.error('Failed to load landing data', err);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     fetchLandingData();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const dashboardPath =
@@ -125,12 +96,12 @@ export const LandingPage = () => {
       : '/donor/dashboard';
 
   const categories = [
-    { name: 'Food', count: '140+ Needs', icon: Utensils, color: 'from-amber-50 to-orange-50 text-amber-600 ring-amber-200/80' },
-    { name: 'Clothes', count: '95+ Needs', icon: Shirt, color: 'from-sky-50 to-blue-50 text-[#07549A] ring-sky-200/80' },
-    { name: 'Books', count: '60+ Needs', icon: BookOpen, color: 'from-indigo-50 to-violet-50 text-indigo-600 ring-indigo-200/80' },
-    { name: 'Medicine', count: '45+ Needs', icon: HeartPulse, color: 'from-rose-50 to-pink-50 text-rose-600 ring-rose-200/80' },
-    { name: 'Toys', count: '30+ Needs', icon: Gamepad2, color: 'from-purple-50 to-fuchsia-50 text-purple-600 ring-purple-200/80' },
-    { name: 'Electronics', count: '25+ Needs', icon: Laptop, color: 'from-emerald-50 to-teal-50 text-[#059669] ring-emerald-200/80' },
+    { name: 'Food', count: '140+ Needs', icon: Utensils, color: 'bg-amber-50 text-amber-600 ring-amber-200/80' },
+    { name: 'Clothes', count: '95+ Needs', icon: Shirt, color: 'bg-sky-50 text-[#07549A] ring-sky-200/80' },
+    { name: 'Books', count: '60+ Needs', icon: BookOpen, color: 'bg-indigo-50 text-indigo-600 ring-indigo-200/80' },
+    { name: 'Medicine', count: '45+ Needs', icon: HeartPulse, color: 'bg-rose-50 text-rose-600 ring-rose-200/80' },
+    { name: 'Toys', count: '30+ Needs', icon: Gamepad2, color: 'bg-purple-50 text-purple-600 ring-purple-200/80' },
+    { name: 'Electronics', count: '25+ Needs', icon: Laptop, color: 'bg-emerald-50 text-[#059669] ring-emerald-200/80' },
   ];
 
   const faqs = [
@@ -154,51 +125,40 @@ export const LandingPage = () => {
 
   return (
     <div className="min-h-screen bg-[#F4F7FB]">
-      {/* 1. FLAGSHIP MIDNIGHT-NAVY HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-white/10">
-        {/* Architectural Grid + Floating Ambient Glow Orbs */}
-        <div className="absolute inset-0 sx-hero-grid opacity-55 pointer-events-none" />
-        <div className="absolute -top-28 left-1/4 w-[520px] h-[520px] bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
-        <div className="absolute -bottom-32 right-1/6 w-[480px] h-[480px] bg-sky-400/20 rounded-full blur-3xl pointer-events-none sx-float-alt" />
+      {/* 1. SHARP EXECUTIVE MIDNIGHT-NAVY HERO (Zero slow float/blur/ping overhead) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white pt-14 pb-18 lg:pt-22 lg:pb-24 border-b border-white/10">
+        <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          {/* Top Live Status Pill */}
-          <div className="sx-fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold tracking-wide uppercase mb-6 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold tracking-wide uppercase mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             <span>India&apos;s Verified Humanitarian Network</span>
           </div>
 
-          {/* Authenticated Greeting Pill */}
           {isAuthenticated && user && (
-            <div className="sx-fade-up sx-delay-1 flex justify-center mb-4">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 backdrop-blur-md">
+            <div className="flex justify-center mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-slate-200">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
                 Welcome back, <strong className="text-white">{user.fullName || 'Champion'}</strong>
               </span>
             </div>
           )}
 
-          {/* Hero Headline */}
-          <h1 className="sx-fade-up sx-delay-1 text-4xl sm:text-6xl lg:text-[68px] font-black tracking-tight text-white leading-[1.08] mb-6 max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-6xl lg:text-[66px] font-black tracking-tight text-white leading-[1.08] mb-5 max-w-4xl mx-auto">
             Bridging the Gap for{' '}
             <span className="sx-gradient-text-dark">Global Good.</span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="sx-fade-up sx-delay-2 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10 font-medium">
-            Connect directly with DARPAN-verified NGOs across India. Donate physical essentials or fund urgent causes with instant Section 80G tax receipts and end-to-end transparency.
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-9 font-medium">
+            Connect directly with DARPAN-verified NGOs across India. Donate physical essentials or fund urgent causes with instant Section 80G tax receipts and full transparency.
           </p>
 
-          {/* Primary CTAs */}
-          <div className="sx-fade-up sx-delay-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
             {isAuthenticated ? (
               <>
                 <Link
                   to={dashboardPath}
-                  className="sx-shimmer-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-emerald-950/40 hover:-translate-y-0.5 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#059669] hover:bg-[#047857] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-lg transition-colors"
                 >
                   <LayoutDashboard className="w-5 h-5" />
                   <span>
@@ -213,7 +173,7 @@ export const LandingPage = () => {
 
                 <Link
                   to={user?.role === 'ngo' ? '/ngo/requirements' : '/campaigns'}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/15 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 backdrop-blur-md hover:-translate-y-0.5 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 transition-colors"
                 >
                   <HeartHandshake className="w-5 h-5 text-emerald-300" />
                   <span>{user?.role === 'ngo' ? 'Post Requirements' : 'Explore Campaigns'}</span>
@@ -223,14 +183,14 @@ export const LandingPage = () => {
               <>
                 <Link
                   to="/login"
-                  className="sx-shimmer-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-emerald-950/40 hover:-translate-y-0.5 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#059669] hover:bg-[#047857] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-lg transition-colors"
                 >
                   <span>Start Making Impact</span>
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link
                   to="/ngos"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/15 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 backdrop-blur-md hover:-translate-y-0.5 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 transition-colors"
                 >
                   <Building2 className="w-5 h-5 text-sky-300" />
                   <span>Explore Verified NGOs</span>
@@ -239,15 +199,15 @@ export const LandingPage = () => {
             )}
           </div>
 
-          {/* Live Database Metrics Glass Deck */}
-          <div className="sx-fade-up sx-delay-3 sx-glass-dark rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto shadow-2xl shadow-black/30">
+          {/* Instant Crisp Metrics Deck */}
+          <div className="sx-glass-dark rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto shadow-xl">
             <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
               <div className="py-4 sm:py-0 sm:px-6 text-center">
                 <div className="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center mx-auto mb-3">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <div className="text-3xl sm:text-4xl font-black text-white mb-1">
-                  <AnimatedNumber value={platformStats.verifiedNgos} />
+                <div className="text-3xl sm:text-4xl font-black text-white mb-1 tabular-nums">
+                  {loading && !platformStats.verifiedNgos ? '—' : `${platformStats.verifiedNgos.toLocaleString('en-IN')}+`}
                 </div>
                 <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Verified NGO Partners
@@ -258,8 +218,8 @@ export const LandingPage = () => {
                 <div className="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mx-auto mb-3">
                   <HeartHandshake className="w-5 h-5" />
                 </div>
-                <div className="text-3xl sm:text-4xl font-black text-emerald-300 mb-1">
-                  <AnimatedNumber value={platformStats.successfulDonations} />
+                <div className="text-3xl sm:text-4xl font-black text-emerald-300 mb-1 tabular-nums">
+                  {loading && !platformStats.successfulDonations ? '—' : `${platformStats.successfulDonations.toLocaleString('en-IN')}+`}
                 </div>
                 <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Verified Donations
@@ -270,8 +230,8 @@ export const LandingPage = () => {
                 <div className="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-400/30 text-teal-300 flex items-center justify-center mx-auto mb-3">
                   <Users className="w-5 h-5" />
                 </div>
-                <div className="text-3xl sm:text-4xl font-black text-white mb-1">
-                  <AnimatedNumber value={platformStats.peopleSupported} />
+                <div className="text-3xl sm:text-4xl font-black text-white mb-1 tabular-nums">
+                  {loading && !platformStats.peopleSupported ? '—' : `${platformStats.peopleSupported.toLocaleString('en-IN')}+`}
                 </div>
                 <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Lives Supported
@@ -281,7 +241,7 @@ export const LandingPage = () => {
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] text-slate-300 font-semibold mt-6 pt-4 border-t border-white/10">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 Live Database Metrics
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -302,9 +262,9 @@ export const LandingPage = () => {
       </section>
 
       {/* 2. THREE MEANINGFUL WAYS TO SERVE */}
-      <section className="py-20 bg-white border-b border-slate-200/80">
+      <section className="py-18 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#059669] uppercase tracking-widest bg-emerald-50 border border-emerald-200/70 px-3.5 py-1 rounded-full">
               <Zap className="w-3.5 h-3.5" />
               Direct Action Hub
@@ -312,66 +272,66 @@ export const LandingPage = () => {
             <h2 className="text-3xl sm:text-4xl font-black text-[#0B1F33] tracking-tight mt-3">
               Three Powerful Ways to Create Impact
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3">
-              Choose how you want to help — physical goods rehoming, instant verified funds, or grassroots discovery.
+            <p className="text-sm sm:text-base text-slate-600 mt-2.5">
+              Physical goods rehoming, instant verified funds, or grassroots discovery — all in one fast platform.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
             <Link
               to="/donor/donate-items"
-              className="sx-card sx-card-emerald rounded-3xl p-8 flex flex-col justify-between group"
+              className="sx-card sx-card-emerald rounded-3xl p-7 flex flex-col justify-between group"
             >
               <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#059669] to-[#0D9488] text-white flex items-center justify-center mb-6 shadow-lg shadow-emerald-900/15 group-hover:scale-105 group-hover:rotate-3 transition-transform">
-                  <Package className="w-7 h-7" />
+                <div className="w-13 h-13 rounded-2xl bg-[#059669] text-white flex items-center justify-center mb-5 shadow-sm">
+                  <Package className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-extrabold text-[#059669] uppercase tracking-widest">Zero-Waste Rehoming</span>
-                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2.5">Donate Physical Items</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  List gently used clothes, blankets, books, or gadgets. Address stays private until you approve a verified NGO pickup.
+                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2">Donate Physical Items</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  List gently used clothes, blankets, books, or gadgets. Your address stays private until you approve a verified NGO pickup.
                 </p>
               </div>
-              <span className="inline-flex items-center text-sm font-extrabold text-[#059669] gap-1.5 group-hover:gap-2.5 transition-all">
-                List Items Now <ArrowRight className="w-4 h-4" />
+              <span className="inline-flex items-center text-sm font-extrabold text-[#059669] gap-1.5">
+                List Items Now <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
 
             <Link
               to="/campaigns"
-              className="sx-card rounded-3xl p-8 flex flex-col justify-between group relative overflow-hidden"
+              className="sx-card rounded-3xl p-7 flex flex-col justify-between group"
             >
               <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#07549A] to-[#0B1F33] text-white flex items-center justify-center mb-6 shadow-lg shadow-blue-950/15 group-hover:scale-105 group-hover:rotate-3 transition-transform">
-                  <IndianRupee className="w-7 h-7" />
+                <div className="w-13 h-13 rounded-2xl bg-[#07549A] text-white flex items-center justify-center mb-5 shadow-sm">
+                  <IndianRupee className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-extrabold text-[#07549A] uppercase tracking-widest">Section 80G Certified</span>
-                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2.5">Fund Active Campaigns</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2">Fund Active Campaigns</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">
                   Contribute securely via Razorpay with instant SHA-256 verified 80G PDF receipts emailed straight to your inbox.
                 </p>
               </div>
-              <span className="inline-flex items-center text-sm font-extrabold text-[#07549A] gap-1.5 group-hover:gap-2.5 transition-all">
-                Explore Campaigns <ArrowRight className="w-4 h-4" />
+              <span className="inline-flex items-center text-sm font-extrabold text-[#07549A] gap-1.5">
+                Explore Campaigns <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
 
             <Link
               to="/ngo-locator"
-              className="sx-card sx-card-emerald rounded-3xl p-8 flex flex-col justify-between group"
+              className="sx-card sx-card-emerald rounded-3xl p-7 flex flex-col justify-between group"
             >
               <div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F766E] to-[#07549A] text-white flex items-center justify-center mb-6 shadow-lg shadow-teal-950/15 group-hover:scale-105 group-hover:rotate-3 transition-transform">
-                  <MapPin className="w-7 h-7" />
+                <div className="w-13 h-13 rounded-2xl bg-[#0B1F33] text-emerald-400 flex items-center justify-center mb-5 shadow-sm">
+                  <MapPin className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-extrabold text-teal-700 uppercase tracking-widest">Pan-India Radar</span>
-                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2.5">Discover Nearby NGOs</h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                  Explore grassroots shelters and verified non-profits across metros and tier-2 cities on our live interactive map.
+                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2">Discover Nearby NGOs</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  Explore grassroots shelters and verified non-profits across metros and tier-2 cities on our interactive map.
                 </p>
               </div>
-              <span className="inline-flex items-center text-sm font-extrabold text-teal-700 gap-1.5 group-hover:gap-2.5 transition-all">
-                Open Locator Map <ArrowRight className="w-4 h-4" />
+              <span className="inline-flex items-center text-sm font-extrabold text-teal-700 gap-1.5">
+                Open Locator Map <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           </div>
@@ -379,12 +339,12 @@ export const LandingPage = () => {
       </section>
 
       {/* 3. URGENT DONATION REQUIREMENTS */}
-      <section className="py-20 bg-[#F4F7FB] sx-dot-grid">
+      <section className="py-18 bg-[#F4F7FB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-rose-700 uppercase tracking-widest bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
                 Time Sensitive
               </span>
               <h2 className="text-2xl sm:text-4xl font-black text-[#0B1F33] tracking-tight mt-2.5">
@@ -393,7 +353,7 @@ export const LandingPage = () => {
             </div>
             <Link
               to="/ngos"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#07549A] hover:border-[#07549A]/40 hover:shadow-xs transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#07549A] hover:border-[#07549A]/40 transition-colors"
             >
               <span>View all requirements</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -403,7 +363,7 @@ export const LandingPage = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {loading && urgentRequirements.length === 0 &&
               [1, 2, 3, 4].map((n) => (
-                <div key={n} className="bg-white rounded-3xl p-6 border border-slate-200 h-56 animate-pulse" />
+                <div key={n} className="bg-white rounded-3xl p-6 border border-slate-200 h-52" />
               ))}
             {urgentRequirements.map((req) => {
               const pct = req.quantityRequired
@@ -438,7 +398,7 @@ export const LandingPage = () => {
                     </div>
                     <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
                       <div
-                        className="h-full sx-progress-fill rounded-full transition-all duration-700"
+                        className="h-full sx-progress-bar rounded-full"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -463,9 +423,9 @@ export const LandingPage = () => {
       </section>
 
       {/* 4. FEATURED IMPACT CAMPAIGNS */}
-      <section className="py-20 bg-white border-y border-slate-200/80">
+      <section className="py-18 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#07549A] uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -477,7 +437,7 @@ export const LandingPage = () => {
             </div>
             <Link
               to="/campaigns"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#07549A] hover:bg-sky-50 hover:border-sky-200 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#07549A] hover:bg-sky-50 hover:border-sky-200 transition-colors"
             >
               <span>Browse all campaigns</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -497,11 +457,13 @@ export const LandingPage = () => {
                       'https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&fit=crop'
                     }
                     alt={camp.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/65 via-transparent to-transparent" />
                   <div className="absolute top-3 left-3">
-                    <span className="bg-[#0B1F33]/75 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                    <span className="bg-[#0B1F33]/85 border border-white/15 text-white text-[11px] font-bold px-3 py-1 rounded-full">
                       {camp.causeCategory}
                     </span>
                   </div>
@@ -510,7 +472,7 @@ export const LandingPage = () => {
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                       <span className="truncate max-w-[180px]">{camp.ngoId?.organizationName || 'Verified NGO'}</span>
                     </span>
-                    <span className="bg-emerald-500/90 text-white px-2 py-0.5 rounded-full text-[10px]">
+                    <span className="bg-[#059669] text-white px-2 py-0.5 rounded-full text-[10px]">
                       80G Eligible
                     </span>
                   </div>
@@ -543,7 +505,7 @@ export const LandingPage = () => {
 
                     <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-5">
                       <div
-                        className="h-full sx-progress-fill rounded-full transition-all duration-700"
+                        className="h-full sx-progress-bar rounded-full"
                         style={{ width: `${Math.min(100, camp.progressPercentage || 0)}%` }}
                       />
                     </div>
@@ -555,7 +517,7 @@ export const LandingPage = () => {
                       </span>
                       <Link
                         to={`/campaigns/${camp._id}`}
-                        className="sx-shimmer-btn px-4 py-2 bg-[#07549A] hover:bg-[#0B1F33] text-white text-xs font-extrabold rounded-xl shadow-sm transition-colors"
+                        className="px-4 py-2 bg-[#07549A] hover:bg-[#0B1F33] text-white text-xs font-extrabold rounded-xl shadow-xs transition-colors"
                       >
                         Donate Now
                       </Link>
@@ -569,9 +531,9 @@ export const LandingPage = () => {
       </section>
 
       {/* 5. FEATURED VERIFIED ORGANIZATIONS */}
-      <section className="py-20 bg-[#F4F7FB]">
+      <section className="py-18 bg-[#F4F7FB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#059669] uppercase tracking-widest bg-emerald-50 border border-emerald-200 px-3.5 py-1 rounded-full">
               <ShieldCheck className="w-3.5 h-3.5" />
               Trust &amp; Transparency
@@ -599,6 +561,8 @@ export const LandingPage = () => {
                           'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=100&fit=crop'
                         }
                         alt={ngo.organizationName}
+                        loading="lazy"
+                        decoding="async"
                         className="w-12 h-12 rounded-2xl object-cover border border-slate-200"
                       />
                       <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#059669] ring-2 ring-white flex items-center justify-center">
@@ -648,9 +612,9 @@ export const LandingPage = () => {
       </section>
 
       {/* 6. BROWSE BY CATEGORY */}
-      <section className="py-20 bg-white border-t border-slate-200/80">
+      <section className="py-18 bg-white border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-4xl font-black text-[#0B1F33] tracking-tight">
               Browse Donations by Need Category
             </h2>
@@ -668,7 +632,7 @@ export const LandingPage = () => {
                   to={`/ngos?cause=${encodeURIComponent(cat.name)}`}
                   className="sx-card rounded-2xl p-5 text-center group flex flex-col items-center justify-between"
                 >
-                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${cat.color} ring-1 flex items-center justify-center mb-3 shadow-xs group-hover:scale-110 transition-transform`}>
+                  <div className={`w-12 h-12 rounded-2xl ${cat.color} ring-1 flex items-center justify-center mb-3`}>
                     <IconComponent className="w-6 h-6" />
                   </div>
                   <div>
@@ -686,10 +650,9 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 7. HOW SERVEX WORKS (Midnight Navy Architecture Section) */}
-      <section className="relative overflow-hidden py-24 bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white">
-        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* 7. HOW SERVEX WORKS */}
+      <section className="relative overflow-hidden py-20 bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white">
+        <div className="absolute inset-0 sx-hero-grid opacity-35 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300 uppercase tracking-widest bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 rounded-full mb-4">
@@ -699,39 +662,39 @@ export const LandingPage = () => {
             Transparent, Direct, and{' '}
             <span className="sx-gradient-text-dark">Verified.</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-14">
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-12">
             Every rupee and physical item is digitally tracked from listing through doorstep pickup to your SHA-256 signed 80G tax receipt.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 text-left">
             {[
               {
                 step: '01',
                 title: 'Discover & Verify',
                 desc: 'Filter DARPAN-verified NGOs by city or explore active fundraisers with transparent goals, budgets, and live progress.',
-                accent: 'from-emerald-500 to-teal-500 text-white',
+                accent: 'bg-[#059669] text-white',
               },
               {
                 step: '02',
                 title: 'Donate or List Items',
                 desc: 'Contribute securely via Razorpay UPI/Cards, or list surplus goods — your address stays masked until you approve pickup.',
-                accent: 'from-[#07549A] to-sky-500 text-white',
+                accent: 'bg-[#07549A] text-white',
               },
               {
                 step: '03',
                 title: 'Instant 80G & Impact',
                 desc: 'Receive an automated Section 80G PDF receipt by email with digital verification seal, and track your Impact Score.',
-                accent: 'from-white to-slate-200 text-[#0B1F33]',
+                accent: 'bg-white text-[#0B1F33]',
               },
             ].map((item) => (
               <div
                 key={item.step}
-                className="sx-glass-dark rounded-3xl p-8 hover:border-emerald-400/40 hover:-translate-y-1 transition-all"
+                className="sx-glass-dark rounded-3xl p-7 hover:border-emerald-400/40 transition-colors"
               >
-                <span className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${item.accent} font-black text-sm flex items-center justify-center mb-6 shadow-md font-mono`}>
+                <span className={`w-10 h-10 rounded-xl ${item.accent} font-black text-sm flex items-center justify-center mb-5 font-mono`}>
                   {item.step}
                 </span>
-                <h3 className="text-xl font-black text-white mb-2.5">{item.title}</h3>
+                <h3 className="text-xl font-black text-white mb-2">{item.title}</h3>
                 <p className="text-sm text-slate-300 leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -740,9 +703,9 @@ export const LandingPage = () => {
       </section>
 
       {/* 8. FAQ ACCORDION */}
-      <section className="py-20 bg-white border-b border-slate-200/80">
+      <section className="py-18 bg-white border-b border-slate-200/80">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <span className="text-[11px] font-extrabold text-[#07549A] uppercase tracking-widest bg-sky-50 border border-sky-200 px-3.5 py-1 rounded-full">
               Common Questions
             </span>
@@ -751,30 +714,30 @@ export const LandingPage = () => {
             </h2>
           </div>
 
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             {faqs.map((faq, index) => {
               const isOpen = faqOpen === index;
               return (
                 <div
                   key={index}
-                  className={`border rounded-2xl overflow-hidden transition-all ${
-                    isOpen ? 'border-[#07549A]/35 shadow-sm bg-slate-50/60' : 'border-slate-200 bg-white hover:border-slate-300'
+                  className={`border rounded-2xl overflow-hidden transition-colors ${
+                    isOpen ? 'border-[#07549A]/35 bg-slate-50/60' : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setFaqOpen(isOpen ? null : index)}
-                    className="w-full px-6 py-4.5 text-left flex justify-between items-center gap-4 font-extrabold text-sm text-[#0B1F33] cursor-pointer"
+                    className="w-full px-6 py-4 text-left flex justify-between items-center gap-4 font-extrabold text-sm text-[#0B1F33] cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 shrink-0 transition-transform duration-150 ${
                         isOpen ? 'rotate-180 text-[#07549A]' : 'text-slate-400'
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 animate-in fade-in duration-200">
+                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60">
                       {faq.a}
                     </div>
                   )}
@@ -785,12 +748,11 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 9. FINAL EXECUTIVE CTA BANNER */}
-      <section className="py-20 bg-[#F4F7FB]">
+      {/* 9. EXECUTIVE FINAL CTA BANNER */}
+      <section className="py-18 bg-[#F4F7FB]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#0B1F33] via-[#07549A] to-[#059669] rounded-[2rem] p-10 sm:p-16 text-white text-center shadow-2xl shadow-slate-900/20">
-            <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
-            <div className="absolute -top-20 -right-20 w-72 h-72 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#0B1F33] via-[#07549A] to-[#059669] rounded-3xl p-10 sm:p-14 text-white text-center shadow-xl">
+            <div className="absolute inset-0 sx-hero-grid opacity-35 pointer-events-none" />
 
             <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider mb-4">
@@ -800,7 +762,7 @@ export const LandingPage = () => {
               <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
                 Ready to Be the Unsung Hero?
               </h2>
-              <p className="text-sm sm:text-base text-slate-100/90 max-w-xl mx-auto mb-9 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-100/90 max-w-xl mx-auto mb-8 leading-relaxed">
                 Join generous donors and verified NGOs across India driving measurable, transparent impact every single day.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -808,7 +770,7 @@ export const LandingPage = () => {
                   <>
                     <Link
                       to={dashboardPath}
-                      className="sx-shimmer-btn w-full sm:w-auto px-8 py-4 bg-white text-[#0B1F33] hover:bg-slate-50 font-extrabold text-sm rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2"
+                      className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#0B1F33] hover:bg-slate-100 font-extrabold text-sm rounded-2xl shadow-md transition-colors inline-flex items-center justify-center gap-2"
                     >
                       <LayoutDashboard className="w-4 h-4 text-[#07549A]" />
                       <span>Open My Workspace</span>
@@ -816,7 +778,7 @@ export const LandingPage = () => {
                     </Link>
                     <Link
                       to="/campaigns"
-                      className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm rounded-2xl backdrop-blur-md transition inline-flex items-center justify-center gap-2"
+                      className="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm rounded-2xl transition-colors inline-flex items-center justify-center gap-2"
                     >
                       <span>Explore Campaigns</span>
                     </Link>
@@ -825,14 +787,14 @@ export const LandingPage = () => {
                   <>
                     <Link
                       to="/register"
-                      className="sx-shimmer-btn w-full sm:w-auto px-8 py-4 bg-white text-[#0B1F33] hover:bg-slate-50 font-extrabold text-sm rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2"
+                      className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#0B1F33] hover:bg-slate-100 font-extrabold text-sm rounded-2xl shadow-md transition-colors inline-flex items-center justify-center gap-2"
                     >
                       <span>Create Free Donor Account</span>
                       <ArrowRight className="w-4 h-4 text-[#059669]" />
                     </Link>
                     <Link
                       to="/register"
-                      className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm rounded-2xl backdrop-blur-md transition"
+                      className="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm rounded-2xl transition-colors"
                     >
                       Register Your NGO
                     </Link>

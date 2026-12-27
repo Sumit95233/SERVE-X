@@ -108,23 +108,21 @@ export const PrivacyPolicyPage = () => {
     <div className="min-h-screen bg-[#F3F6FA] text-slate-800 font-['Plus_Jakarta_Sans',sans-serif]">
       {/* 1. HERO BANNER: Deep Executive Navy & Radiant Emerald Accents */}
       <section className="relative bg-gradient-to-br from-[#0B1F33] via-[#102A43] to-[#07549A] text-white pt-10 pb-16 sm:pb-20 overflow-hidden border-b border-slate-700/40">
-        {/* Ambient Glow Orbs */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 sx-hero-grid opacity-35 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Top Bar: Back Link + Document Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12 border-b border-white/10">
             <Link
               to={backPath}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-200 hover:text-white px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 transition-all shadow-xs group"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-200 hover:text-white px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all shadow-xs group"
             >
               <ArrowLeft className="w-4 h-4 text-emerald-400 group-hover:-translate-x-1 transition-transform" />
               <span>{backLabel}</span>
             </Link>
 
             {/* Document Switcher Tabs */}
-            <div className="flex items-center p-1 bg-black/30 backdrop-blur-md rounded-2xl border border-white/15 text-xs sm:text-sm font-bold">
+            <div className="flex items-center p-1 bg-black/30 rounded-2xl border border-white/15 text-xs sm:text-sm font-bold">
               <Link
                 to="/terms"
                 className="px-4 py-2 rounded-xl transition text-slate-300 hover:text-white flex items-center gap-2"
@@ -176,7 +174,7 @@ export const PrivacyPolicyPage = () => {
           {/* Main Hero Header Content */}
           <div className="pt-8 sm:pt-10 max-w-4xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold tracking-wide uppercase">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>Official Regulatory Framework • Republic of India</span>
             </div>
 
@@ -211,7 +209,7 @@ export const PrivacyPolicyPage = () => {
 
           {/* 4 Trust & Security Stat Badges */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-10">
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-emerald-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-emerald-400/40 transition">
               <div className="flex items-center gap-2.5 text-emerald-400 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <Lock className="w-4 h-4" />
                 <span>256-Bit TLS 1.3</span>
@@ -219,7 +217,7 @@ export const PrivacyPolicyPage = () => {
               <p className="text-xs text-slate-300 font-medium">Bank-grade end-to-end data encryption</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-teal-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-teal-400/40 transition">
               <div className="flex items-center gap-2.5 text-teal-400 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <EyeOff className="w-4 h-4" />
                 <span>Address Shield</span>
@@ -227,7 +225,7 @@ export const PrivacyPolicyPage = () => {
               <p className="text-xs text-slate-300 font-medium">Concealed until donor approves pickup</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-cyan-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-cyan-400/40 transition">
               <div className="flex items-center gap-2.5 text-cyan-400 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <CreditCard className="w-4 h-4" />
                 <span>Razorpay Vault</span>
@@ -235,7 +233,7 @@ export const PrivacyPolicyPage = () => {
               <p className="text-xs text-slate-300 font-medium">Zero payment credentials stored on Serve-X</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-blue-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-blue-400/40 transition">
               <div className="flex items-center gap-2.5 text-blue-400 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <Receipt className="w-4 h-4" />
                 <span>Section 80G</span>
@@ -361,7 +359,7 @@ export const PrivacyPolicyPage = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 space-y-2">
+                <div className="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold text-sm">
                     🚫
                   </div>
@@ -371,7 +369,7 @@ export const PrivacyPolicyPage = () => {
                   </p>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 space-y-2">
+                <div className="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-teal-400/20 text-teal-300 flex items-center justify-center font-bold text-sm">
                     🛡️
                   </div>
@@ -381,7 +379,7 @@ export const PrivacyPolicyPage = () => {
                   </p>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 space-y-2">
+                <div className="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center font-bold text-sm">
                     💳
                   </div>
@@ -914,23 +912,21 @@ export const TermsPage = () => {
     <div className="min-h-screen bg-[#F3F6FA] text-slate-800 font-['Plus_Jakarta_Sans',sans-serif]">
       {/* 1. HERO BANNER: Deep Executive Navy & Radiant Blue Accents */}
       <section className="relative bg-gradient-to-br from-[#0A192F] via-[#07549A] to-[#102A43] text-white pt-10 pb-16 sm:pb-20 overflow-hidden border-b border-slate-700/40">
-        {/* Ambient Glow Orbs */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 sx-hero-grid opacity-35 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Top Bar: Back Link + Document Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12 border-b border-white/10">
             <Link
               to={backPath}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-200 hover:text-white px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 transition-all shadow-xs group"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-200 hover:text-white px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all shadow-xs group"
             >
               <ArrowLeft className="w-4 h-4 text-blue-300 group-hover:-translate-x-1 transition-transform" />
               <span>{backLabel}</span>
             </Link>
 
             {/* Document Switcher Tabs */}
-            <div className="flex items-center p-1 bg-black/30 backdrop-blur-md rounded-2xl border border-white/15 text-xs sm:text-sm font-bold">
+            <div className="flex items-center p-1 bg-black/30 rounded-2xl border border-white/15 text-xs sm:text-sm font-bold">
               <Link
                 to="/terms"
                 className="px-4 py-2 rounded-xl transition bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold shadow-md flex items-center gap-2"
@@ -982,7 +978,7 @@ export const TermsPage = () => {
           {/* Main Hero Header Content */}
           <div className="pt-8 sm:pt-10 max-w-4xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-extrabold tracking-wide uppercase">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-blue-400" />
               <span>Official Statutory Framework • Version 2026.4</span>
             </div>
 
@@ -1017,7 +1013,7 @@ export const TermsPage = () => {
 
           {/* 4 Trust & Security Stat Badges */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-10">
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-blue-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-blue-400/40 transition">
               <div className="flex items-center gap-2.5 text-blue-300 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <Building2 className="w-4 h-4" />
                 <span>DARPAN Verified</span>
@@ -1025,7 +1021,7 @@ export const TermsPage = () => {
               <p className="text-xs text-slate-300 font-medium">NITI Aayog registration prerequisite</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-teal-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-teal-400/40 transition">
               <div className="flex items-center gap-2.5 text-teal-300 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <FileCheck className="w-4 h-4" />
                 <span>Anti-Resale Ban</span>
@@ -1033,7 +1029,7 @@ export const TermsPage = () => {
               <p className="text-xs text-slate-300 font-medium">100% direct beneficiary distribution</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-sky-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-sky-400/40 transition">
               <div className="flex items-center gap-2.5 text-sky-300 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <Receipt className="w-4 h-4" />
                 <span>Section 80G</span>
@@ -1041,7 +1037,7 @@ export const TermsPage = () => {
               <p className="text-xs text-slate-300 font-medium">Tax exemption receipts generated</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-indigo-400/40 transition">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 hover:border-indigo-400/40 transition">
               <div className="flex items-center gap-2.5 text-indigo-300 font-extrabold text-xs uppercase tracking-wider mb-1">
                 <Scale className="w-4 h-4" />
                 <span>Zero Tolerance</span>
@@ -1167,7 +1163,7 @@ export const TermsPage = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 space-y-2">
+                <div className="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-blue-400/20 text-blue-200 flex items-center justify-center font-bold text-sm">
                     📜
                   </div>
@@ -1177,7 +1173,7 @@ export const TermsPage = () => {
                   </p>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 space-y-2">
+                <div className="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-teal-400/20 text-teal-200 flex items-center justify-center font-bold text-sm">
                     📦
                   </div>
@@ -1187,7 +1183,7 @@ export const TermsPage = () => {
                   </p>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 space-y-2">
+                <div className="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
                   <div className="w-8 h-8 rounded-lg bg-indigo-400/20 text-indigo-200 flex items-center justify-center font-bold text-sm">
                     ⚖️
                   </div>

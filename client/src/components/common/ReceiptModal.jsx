@@ -280,7 +280,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
             </p>
           </div>
         </div>
-        <span className="no-print shrink-0 text-[10px] font-bold text-[#07549A] animate-pulse">
+        <span className="no-print shrink-0 text-[10px] font-bold text-[#07549A]">
           Live
         </span>
       </div>
@@ -289,7 +289,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[3000] bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-hidden receipt-modal-backdrop"
+      className="fixed inset-0 z-[3000] bg-slate-950/70 flex items-center justify-center p-3 sm:p-4 overflow-hidden receipt-modal-backdrop"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose?.();
       }}
@@ -299,7 +299,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
     >
       <div className="printable-receipt bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200/80 overflow-hidden relative animate-in fade-in zoom-in-95 duration-200">
         {/* 1. STICKY EXECUTIVE HEADER */}
-        <div className="no-print flex items-center justify-between px-5 py-3.5 border-b border-slate-100 bg-white/95 backdrop-blur-md shrink-0 sticky top-0 z-20">
+        <div className="no-print flex items-center justify-between px-5 py-3.5 border-b border-slate-100 bg-white/95 shrink-0 sticky top-0 z-20">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-xs shrink-0">
               <CheckCircle2 className="w-4 h-4" />

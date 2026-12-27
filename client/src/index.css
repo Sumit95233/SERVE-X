@@ -41,11 +41,11 @@
   --body: #475569;
   --muted: #64748B;
   --border: #E2E8F0;
-  --shadow-card: 0 2px 12px rgba(11, 31, 51, 0.04), 0 1px 2px rgba(11, 31, 51, 0.03);
-  --shadow-card-hover: 0 18px 40px -12px rgba(11, 31, 51, 0.14), 0 4px 12px rgba(7, 84, 154, 0.06);
+  --shadow-card: 0 1px 3px rgba(11, 31, 51, 0.04), 0 4px 14px rgba(11, 31, 51, 0.03);
+  --shadow-card-hover: 0 10px 26px -10px rgba(11, 31, 51, 0.14), 0 2px 6px rgba(7, 84, 154, 0.05);
 }
 
-/* 1. Universal Box-Sizing & Smooth UX Defaults */
+/* 1. Box-Sizing & Zero Horizontal Overflow */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -56,7 +56,6 @@ html {
   width: 100%;
   box-sizing: border-box;
   scroll-behavior: smooth;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 body {
@@ -68,11 +67,6 @@ body {
   position: relative;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: #F4F7FB;
-  background-image:
-    radial-gradient(at 0% 0%, rgba(7, 84, 154, 0.045) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(5, 150, 105, 0.045) 0px, transparent 48%),
-    radial-gradient(at 50% 100%, rgba(11, 31, 51, 0.03) 0px, transparent 55%);
-  background-attachment: fixed;
   color: #334155;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -83,10 +77,10 @@ body {
   color: #0B1F33;
 }
 
-/* Custom sleek scrollbar */
+/* Sleek lightweight scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: #F1F5F9;
@@ -94,181 +88,68 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 9999px;
-  border: 2px solid #F1F5F9;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
 
-/* Accessible focus ring defaults */
 :focus-visible {
-  outline: 2px solid rgba(7, 84, 154, 0.55);
+  outline: 2px solid rgba(7, 84, 154, 0.6);
   outline-offset: 2px;
 }
 
-/* 2. Keyframe Animation Engine (Powers all animate-in & ServeX effects) */
+/* 2. Minimal Fast Transition System (Zero gimmicky bounce/float/shimmer) */
 @keyframes sx-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes sx-fade-up {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-@keyframes sx-zoom-in {
-  from { opacity: 0; transform: scale(0.95) translate3d(0, 8px, 0); }
-  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
-}
-
-@keyframes sx-slide-down {
-  from { opacity: 0; transform: translate3d(0, -10px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-@keyframes sx-float-slow {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -14px, 0) scale(1.03); }
-}
-
-@keyframes sx-float-alt {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(10px, 12px, 0) scale(0.97); }
-}
-
-@keyframes sx-shimmer {
-  0% { transform: translateX(-120%); }
-  100% { transform: translateX(220%); }
-}
-
-@keyframes sx-progress-glow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-
-@keyframes sx-spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Wire up existing animate-in classes used across modals & menus */
 .animate-in {
-  animation-duration: 240ms;
-  animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.animate-in.fade-in {
-  animation-name: sx-fade-in;
-}
-.animate-in.zoom-in-95 {
-  animation-name: sx-zoom-in;
-}
-.animate-in.slide-in-from-top-2 {
-  animation-name: sx-slide-down;
-}
-.animate-in.duration-150 { animation-duration: 150ms; }
-.animate-in.duration-200 { animation-duration: 200ms; }
-.animate-in.duration-300 { animation-duration: 300ms; }
-
-/* 3. Unified ServeX Flagship Component Utilities */
-.sx-fade-up {
-  animation: sx-fade-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.sx-delay-1 { animation-delay: 80ms; }
-.sx-delay-2 { animation-delay: 160ms; }
-.sx-delay-3 { animation-delay: 240ms; }
-.sx-delay-4 { animation-delay: 320ms; }
-
-.sx-float-slow {
-  animation: sx-float-slow 9s ease-in-out infinite;
-  will-change: transform;
-}
-.sx-float-alt {
-  animation: sx-float-alt 11s ease-in-out infinite;
-  will-change: transform;
+  animation: sx-fade-in 140ms ease-out both;
 }
 
+/* 3. Sharp, High-Speed ServeX Design Primitives */
 .sx-hero-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .sx-dot-grid {
-  background-image: radial-gradient(rgba(11, 31, 51, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11, 31, 51, 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
+/* Crisp translucent dark surface (no expensive blur filter = silky scroll FPS) */
 .sx-glass-dark {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.sx-glass-light {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
 }
 
 .sx-card {
   background-color: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  border: 1px solid #E2E8F0;
   box-shadow: var(--shadow-card);
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 220ms ease;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
 }
 .sx-card:hover {
-  transform: translate3d(0, -4px, 0);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
-  border-color: rgba(7, 84, 154, 0.28);
+  border-color: rgba(7, 84, 154, 0.3);
 }
 
 .sx-card-emerald:hover {
   border-color: rgba(5, 150, 105, 0.35);
 }
 
-/* Shimmer sweep on flagship CTA buttons */
-.sx-shimmer-btn {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.sx-shimmer-btn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
-  transform: translateX(-140%);
-  pointer-events: none;
-  z-index: 1;
-}
-.sx-shimmer-btn:hover::after {
-  animation: sx-shimmer 850ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Animated gradient progress bar fill */
-.sx-progress-fill {
-  background-size: 200% 100%;
-  background-image: linear-gradient(90deg, #07549A 0%, #059669 50%, #34D399 100%);
-  animation: sx-progress-glow 4.5s linear infinite;
+/* Clean static gradient progress bar (zero idle repaint) */
+.sx-progress-bar {
+  background: linear-gradient(90deg, #07549A 0%, #059669 100%);
 }
 
 .sx-gradient-text-dark {
-  background: linear-gradient(95deg, #34D399 0%, #5EEAD4 48%, #7DD3FC 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.sx-gradient-text-brand {
-  background: linear-gradient(95deg, #07549A 0%, #059669 100%);
+  background: linear-gradient(95deg, #34D399 0%, #6EE7B7 50%, #7DD3FC 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -293,7 +174,7 @@ img, video, canvas, svg {
   max-width: 100%;
 }
 
-/* Ensure Leaflet map controls & panes never bleed outside or overlap navigation dropdowns/modals */
+/* Leaflet layering */
 .leaflet-container {
   z-index: 0 !important;
 }
@@ -305,10 +186,9 @@ img, video, canvas, svg {
   z-index: 20 !important;
 }
 
-/* Modern Leaflet Popup Styling */
 .leaflet-popup-content-wrapper {
-  border-radius: 20px !important;
-  box-shadow: 0 16px 36px rgba(11, 31, 51, 0.2) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 28px rgba(11, 31, 51, 0.16) !important;
   padding: 4px !important;
   border: 1px solid #E2E8F0 !important;
 }
@@ -335,47 +215,34 @@ img, video, canvas, svg {
   color: #0B1F33 !important;
 }
 
-/* Custom Leaflet Map Marker - Rock Solid & Smooth Hover */
 .custom-leaflet-marker {
   transition: z-index 0.1s ease !important;
   pointer-events: auto !important;
 }
-
 .custom-leaflet-marker:hover {
   z-index: 1000 !important;
 }
-
 .custom-leaflet-marker.selected {
   z-index: 1001 !important;
 }
-
 .custom-leaflet-marker .marker-pin-inner {
   transform-origin: 50% 100%;
-  will-change: transform;
 }
-
 .custom-leaflet-marker:hover .marker-pin-inner {
-  transform: rotate(-45deg) scale(1.35) !important;
-  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.55) !important;
+  transform: rotate(-45deg) scale(1.25) !important;
+  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.45) !important;
 }
-
 .custom-leaflet-marker.selected:hover .marker-pin-inner {
-  transform: rotate(-45deg) scale(1.15) !important;
-  box-shadow: 0 10px 24px rgba(7, 84, 154, 0.6) !important;
+  transform: rotate(-45deg) scale(1.12) !important;
+  box-shadow: 0 8px 18px rgba(7, 84, 154, 0.5) !important;
 }
 
-/* Respect Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .sx-fade-up,
-  .sx-float-slow,
-  .sx-float-alt,
-  .sx-progress-fill,
-  .animate-in,
-  .sx-shimmer-btn:hover::after {
-    animation: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -2,6 +2,7 @@ import { Campaign } from '../models/Campaign.js';
 import { NGO } from '../models/NGO.js';
 import { MonetaryDonation } from '../models/MonetaryDonation.js';
 import { sendNotification, createAuditLog } from '../services/notification.service.js';
+import { escapeRegex } from '../utils/regex.js';
 
 export const createCampaign = async (req, res, next) => {
   try {
@@ -86,23 +87,23 @@ export const listCampaigns = async (req, res, next) => {
     }
 
     if (category && category !== 'All Causes') {
-      query.causeCategory = { $regex: category, $options: 'i' };
+      query.causeCategory = { $regex: escapeRegex(category), $options: 'i' };
     }
 
     if (city) {
-      query.city = { $regex: city, $options: 'i' };
+      query.city = { $regex: escapeRegex(city), $options: 'i' };
     }
 
     if (state && state !== 'All States & UTs' && state !== 'All India') {
-      const ngosInState = await NGO.find({ state: { $regex: `^${state}$`, $options: 'i' } }).select('_id');
-      const ngoIds = ngosInState.map(n => n._id);
+      const ngosInState = await NGO.find({ state: { $regex: `^${escapeRegex(state)}$`, $options: 'i' } }).select('_id').lean();
+      const ngoIds = ngosInState.map((n) => n._id);
       query.ngoId = { $in: ngoIds };
     }
 
     if (search && search.trim()) {
-      const q = search.trim();
-      const matchingNgos = await NGO.find({ organizationName: { $regex: q, $options: 'i' } }).select('_id');
-      const matchingNgoIds = matchingNgos.map(n => n._id);
+      const q = escapeRegex(search.trim());
+      const matchingNgos = await NGO.find({ organizationName: { $regex: q, $options: 'i' } }).select('_id').lean();
+      const matchingNgoIds = matchingNgos.map((n) => n._id);
       query.$or = [
         { title: { $regex: q, $options: 'i' } },
         { description: { $regex: q, $options: 'i' } },

@@ -6,10 +6,8 @@ import {
   ShieldCheck,
   Clock,
   Heart,
-  TrendingUp,
   Search,
   Filter,
-  ArrowRight,
   Sparkles,
 } from 'lucide-react';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
@@ -57,9 +55,8 @@ export const DonorGiveCashPage = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Executive Midnight Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] rounded-3xl p-8 text-white mb-8 shadow-xl border border-white/10 sx-fade-up">
-        <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
-        <div className="absolute -top-20 right-0 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] rounded-3xl p-8 text-white mb-8 shadow-lg border border-white/10">
+        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
         <div className="max-w-2xl relative z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/15 border border-emerald-400/35 rounded-full text-[11px] font-extrabold text-emerald-300 uppercase tracking-widest mb-3">
             <Sparkles className="w-3.5 h-3.5" />
@@ -148,7 +145,9 @@ export const DonorGiveCashPage = () => {
                       'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&auto=format&fit=crop&q=80'
                     }
                     alt={camp.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/50 via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 px-3 py-1 bg-[#0B1F33]/75 backdrop-blur-md border border-white/15 rounded-full text-[11px] font-bold text-white shadow-xs">
@@ -187,7 +186,7 @@ export const DonorGiveCashPage = () => {
                       </div>
                       <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
                         <div
-                          className="sx-progress-fill h-full rounded-full transition-all duration-700"
+                          className="sx-progress-bar h-full rounded-full"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
@@ -202,7 +201,7 @@ export const DonorGiveCashPage = () => {
 
                     <Link
                       to={`/campaigns/${camp._id}`}
-                      className="sx-shimmer-btn w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#07549A] hover:bg-[#0B1F33] text-white rounded-xl text-xs font-extrabold shadow-xs transition"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#07549A] hover:bg-[#0B1F33] text-white rounded-xl text-xs font-extrabold shadow-xs transition-colors"
                     >
                       <IndianRupee className="w-3.5 h-3.5" />
                       <span>Donate to this Campaign</span>

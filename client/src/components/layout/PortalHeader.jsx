@@ -147,7 +147,7 @@ export const PortalHeader = () => {
   };
 
   return (
-    <header className="sticky top-0 z-[1050] bg-white/95 backdrop-blur-md border-b border-[#DFE7F0] shadow-xs w-full max-w-full overflow-x-clip">
+    <header className="sticky top-0 z-[1050] bg-white/95 border-b border-[#DFE7F0] shadow-xs w-full max-w-full overflow-x-clip">
       <div className="max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-[72px] flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
         {/* Left Section: Brand Logo & Role Badge */}
         <div className="flex items-center gap-2.5 shrink-0">
@@ -194,7 +194,7 @@ export const PortalHeader = () => {
           <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0" aria-label="Main Navigation">
             {isInsideNgoPortal ? (
               <div className="flex items-center gap-2 px-3.5 py-1.5 bg-slate-50 border border-slate-200/80 rounded-full text-xs shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span className="font-bold text-slate-800">{ngo?.organizationName || 'Partner Portal'}</span>
                 <span className="text-slate-300">•</span>
                 <span className="text-emerald-700 font-bold font-mono text-[11px]">{ngo?.darpanId ? `DARPAN: ${ngo.darpanId}` : 'Verified Entity'}</span>

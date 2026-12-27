@@ -32,7 +32,7 @@ export const UnauthorizedPage = () => {
 
   return (
     <div className="min-h-[78vh] flex items-center justify-center px-4 py-16 bg-[#F4F7FB] sx-dot-grid">
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl shadow-slate-900/10 border border-slate-200/80 overflow-hidden sx-fade-up">
+      <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
         {/* Midnight Navy Top Accent Header */}
         <div className="bg-gradient-to-br from-[#0B1F33] to-[#102A43] p-6 text-center text-white relative overflow-hidden">
           <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
@@ -66,7 +66,7 @@ export const UnauthorizedPage = () => {
           <div className="flex flex-col gap-3">
             <Link
               to={getDashboardPath()}
-              className="sx-shimmer-btn w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#07549A] hover:bg-[#0B1F33] text-white rounded-xl font-extrabold text-sm shadow-sm transition"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#07549A] hover:bg-[#0B1F33] text-white rounded-xl font-extrabold text-sm shadow-sm transition-colors"
             >
               {user?.role === 'ngo' ? <Building2 className="w-4 h-4" /> : <User className="w-4 h-4" />}
               <span>Go to {getDashboardName()}</span>

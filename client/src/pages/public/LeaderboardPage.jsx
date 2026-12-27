@@ -172,9 +172,8 @@ export const LeaderboardPage = () => {
     <div className="min-h-[calc(100vh-72px)] bg-[#F4F7FB] py-5 sm:py-6 px-4 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
       <div className="max-w-[1350px] mx-auto space-y-5 w-full max-w-full">
         {/* 1. EXECUTIVE MIDNIGHT HERO HEADER & PERIOD FILTERS */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white rounded-3xl border border-white/10 p-5 sm:p-7 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-5 sx-fade-up">
-          <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
-          <div className="absolute -top-20 right-10 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white rounded-3xl border border-white/10 p-5 sm:p-7 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
 
           <div className="relative z-10 space-y-1.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider">
@@ -190,7 +189,7 @@ export const LeaderboardPage = () => {
           </div>
 
           {/* Period Filter Tabs */}
-          <div className="relative z-10 inline-flex p-1 bg-black/25 border border-white/15 backdrop-blur-md rounded-2xl self-start md:self-center shrink-0">
+          <div className="relative z-10 inline-flex p-1 bg-black/25 border border-white/15 rounded-2xl self-start md:self-center shrink-0">
             {[
               { id: 'all_time', label: 'All Time' },
               { id: 'month', label: 'This Month' },
@@ -334,7 +333,7 @@ export const LeaderboardPage = () => {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 animate-pulse">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="h-36 bg-white border border-[#DFE7F0] rounded-2xl" />
               ))}

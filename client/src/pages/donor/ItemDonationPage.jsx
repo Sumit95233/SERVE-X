@@ -84,7 +84,7 @@ export const ItemDonationPage = () => {
   return (
     <div className="min-h-screen bg-[#F4F7FB] py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white p-7 sm:p-8 text-center border border-white/10 shadow-xl sx-fade-up">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white p-7 sm:p-8 text-center border border-white/10 shadow-xl">
           <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
           <div className="relative z-10">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-3.5 py-1 rounded-full uppercase tracking-widest">
@@ -305,7 +305,7 @@ export const ItemDonationPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="sx-shimmer-btn w-full py-3.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-extrabold text-sm rounded-xl shadow-md transition disabled:opacity-50 mt-4 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-extrabold text-sm rounded-xl shadow-md transition disabled:opacity-50 mt-4 flex items-center justify-center gap-2 cursor-pointer"
             >
               <Package className="w-4 h-4" />
               {loading ? 'Publishing Listing...' : 'Publish Item Donation Listing'}

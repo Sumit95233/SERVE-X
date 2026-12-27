@@ -2,6 +2,7 @@ import { NGO } from '../models/NGO.js';
 import { Campaign } from '../models/Campaign.js';
 import { ItemRequirement } from '../models/ItemRequirement.js';
 import { createAuditLog } from '../services/notification.service.js';
+import { escapeRegex } from '../utils/regex.js';
 
 // In-memory cache for global summary stats (60s TTL) to prevent repeated heavy collection scans
 let cachedGlobalStats = null;
@@ -52,7 +53,7 @@ export const listNGOs = async (req, res, next) => {
     }
 
     if (search && search.trim()) {
-      const searchRegex = new RegExp(search.trim(), 'i');
+      const searchRegex = new RegExp(escapeRegex(search.trim()), 'i');
       query.$or = [
         { organizationName: searchRegex },
         { description: searchRegex },
@@ -61,10 +62,10 @@ export const listNGOs = async (req, res, next) => {
       ];
     }
     if (city && city !== 'All Cities' && city !== 'all') {
-      query.city = { $regex: `^${city.trim()}$`, $options: 'i' };
+      query.city = { $regex: `^${escapeRegex(city.trim())}$`, $options: 'i' };
     }
     if (state && state !== 'All States & UTs' && state !== 'all') {
-      query.state = { $regex: `^${state.trim()}$`, $options: 'i' };
+      query.state = { $regex: `^${escapeRegex(state.trim())}$`, $options: 'i' };
     }
     if (cause && cause !== 'All Causes' && cause !== 'all') {
       query.causeCategories = { $in: [cause] };

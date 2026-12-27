@@ -175,14 +175,13 @@ export const CampaignsPage = () => {
     <div className="min-h-screen bg-[#F4F7FB] py-7 sm:py-9 w-full max-w-full overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 w-full max-w-full">
         {/* 1. EXECUTIVE MIDNIGHT HERO & STATS DECK */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white rounded-3xl border border-white/10 p-6 sm:p-9 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 sx-fade-up">
-          <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
-          <div className="absolute -top-24 right-0 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white rounded-3xl border border-white/10 p-6 sm:p-9 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
 
           <div className="relative z-10 space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <span>All-India Verified Fundraisers</span>
               </span>
               <span className="text-xs text-slate-300 font-semibold">

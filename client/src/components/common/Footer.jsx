@@ -2,13 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShieldCheck, Mail, Phone, MapPin, Lock, ArrowUpRight, Award } from 'lucide-react';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export const Footer = () => {
   return (
-    <footer className="relative bg-[#0B1F33] text-white pt-16 pb-10 border-t border-white/10 w-full max-w-full overflow-hidden">
-      {/* Subtle architectural grid & ambient glow */}
-      <div className="absolute inset-0 sx-hero-grid opacity-35 pointer-events-none" />
-      <div className="absolute -top-32 -left-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 right-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+    <footer className="relative bg-[#0B1F33] text-white pt-14 pb-10 border-t border-white/10 w-full max-w-full overflow-hidden">
+      <div className="absolute inset-0 sx-hero-grid opacity-30 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Trust Certification Strip */}
@@ -46,7 +45,7 @@ export const Footer = () => {
               India&apos;s trusted humanitarian platform directly connecting verified NGOs with passionate volunteers and generous donors — zero friction, full transparency.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <span>Pan-India Humanitarian Network Active</span>
             </div>
           </div>
@@ -107,7 +106,7 @@ export const Footer = () => {
           {/* 4. Contact & Support Box */}
           <div className="md:col-span-6 lg:col-span-4 space-y-3">
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <h4 className="text-[11px] font-extrabold text-slate-200 uppercase tracking-widest">
                 Contact &amp; Support
               </h4>
@@ -161,7 +160,7 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p>© {new Date().getFullYear()} ServeX Foundation India. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} ServeX Foundation India. All rights reserved.</p>
           <div className="flex items-center gap-6 font-semibold">
             <Link to="/privacy-policy" className="hover:text-emerald-300 transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-emerald-300 transition-colors">Terms of Service</Link>

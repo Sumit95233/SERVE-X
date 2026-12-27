@@ -561,8 +561,8 @@ export const NgoLocatorPage = () => {
 
             {/* Floating Quick Count Badge on Map */}
             <div className="absolute top-4 right-4 z-[1000] pointer-events-none">
-              <div className="bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-2xl shadow-md border border-[#E5EAF0] text-xs font-bold text-[#101828] flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <div className="bg-white/95 px-3.5 py-1.5 rounded-2xl shadow-md border border-[#E5EAF0] text-xs font-bold text-[#101828] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>{filteredNgos.length} NGOs Mapped</span>
               </div>
             </div>

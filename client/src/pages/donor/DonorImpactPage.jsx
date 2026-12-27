@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../api/axios';
-import { Award, Heart, Sparkles, TrendingUp, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Award, Sparkles, CheckCircle2 } from 'lucide-react';
 import { ImpactScoreCard } from '../../components/donor/ImpactScoreCard';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 
@@ -49,9 +49,8 @@ export const DonorImpactPage = () => {
   return (
     <div className="min-h-screen bg-[#F4F7FB] py-8">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white p-7 sm:p-8 border border-white/10 shadow-xl sx-fade-up">
-          <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
-          <div className="absolute -top-20 right-0 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white p-7 sm:p-8 border border-white/10 shadow-lg">
+          <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
           <div className="relative z-10">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300 uppercase tracking-widest bg-emerald-500/15 border border-emerald-400/35 px-3 py-1 rounded-full">
               <Sparkles className="w-3.5 h-3.5" />
@@ -73,7 +72,7 @@ export const DonorImpactPage = () => {
         />
 
         {/* Milestones Roadmap */}
-        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-sm sx-fade-up sx-delay-2">
+        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-sm">
           <h3 className="text-lg font-black text-[#0B1F33] mb-6 flex items-center gap-2">
             <Award className="w-5 h-5 text-[#059669]" />
             Philanthropic Milestones

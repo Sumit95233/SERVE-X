@@ -8,7 +8,7 @@ export const EmptyState = ({
   action,
 }) => {
   return (
-    <div className="relative overflow-hidden text-center py-14 px-6 bg-white rounded-3xl border border-slate-200/80 my-4 shadow-xs sx-dot-grid sx-fade-up">
+    <div className="text-center py-12 px-6 bg-white rounded-3xl border border-slate-200/80 my-4 shadow-xs">
       <div className="relative z-10 flex flex-col items-center">
         <div className="w-16 h-16 mb-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-sky-50 text-[#059669] flex items-center justify-center ring-8 ring-emerald-500/5 border border-emerald-200/70 shadow-sm">
           <Icon className="w-7 h-7" />

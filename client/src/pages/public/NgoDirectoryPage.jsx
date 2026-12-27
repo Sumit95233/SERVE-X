@@ -267,11 +267,9 @@ export const NgoDirectoryPage = () => {
     <div className="min-h-screen bg-[#F4F7FB] w-full max-w-full overflow-x-hidden">
       {/* 1. EXECUTIVE MIDNIGHT DIRECTORY HERO */}
       <section className="relative bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white border-b border-white/10 pt-12 pb-11 px-4 sm:px-6 lg:px-8 text-center w-full max-w-full overflow-hidden">
-        <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
-        <div className="absolute -top-24 left-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
-        <div className="absolute -bottom-24 right-1/4 w-80 h-80 bg-sky-400/15 rounded-full blur-3xl pointer-events-none sx-float-alt" />
+        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
 
-        <div className="relative z-10 max-w-[860px] mx-auto space-y-3.5 sx-fade-up">
+        <div className="relative z-10 max-w-[860px] mx-auto space-y-3.5">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold uppercase tracking-wider backdrop-blur-md">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Govt DARPAN &amp; 80G Audited Organizations</span>
@@ -287,7 +285,7 @@ export const NgoDirectoryPage = () => {
         </div>
 
         {/* 2. GLASS SUMMARY METRICS DECK */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl mx-auto mt-8 text-left sx-fade-up sx-delay-1">
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl mx-auto mt-8 text-left">
           <div className="sx-glass-dark rounded-2xl p-4 hover:border-emerald-400/40 transition-all flex items-center gap-3.5 group">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <ShieldCheck className="w-6 h-6" />
@@ -331,7 +329,7 @@ export const NgoDirectoryPage = () => {
                   {summary.totalActiveCampaigns || 365}
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-400/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   Live
                 </span>
               </div>

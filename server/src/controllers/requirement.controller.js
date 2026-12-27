@@ -1,6 +1,7 @@
 import { ItemRequirement } from '../models/ItemRequirement.js';
 import { NGO } from '../models/NGO.js';
 import { createAuditLog } from '../services/notification.service.js';
+import { escapeRegex } from '../utils/regex.js';
 
 export const createRequirement = async (req, res, next) => {
   try {
@@ -83,7 +84,7 @@ export const listRequirements = async (req, res, next) => {
 
     if (category) query.category = category;
     if (urgency) query.urgency = urgency;
-    if (city) query.city = { $regex: city, $options: 'i' };
+    if (city) query.city = { $regex: escapeRegex(city), $options: 'i' };
 
     const pageNum = Math.max(1, parseInt(page, 10));
     const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10)));

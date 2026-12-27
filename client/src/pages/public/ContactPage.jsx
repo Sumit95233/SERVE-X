@@ -27,10 +27,9 @@ export const ContactPage = () => {
     <div className="min-h-screen bg-[#F4F7FB]">
       {/* Executive Midnight Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white py-16 sm:py-20">
-        <div className="absolute inset-0 sx-hero-grid opacity-50 pointer-events-none" />
-        <div className="absolute -bottom-24 left-1/3 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-alt" />
+        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 sx-fade-up">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="inline-flex items-center gap-2 text-[11px] font-extrabold text-emerald-300 uppercase tracking-widest bg-emerald-500/15 border border-emerald-400/35 px-4 py-1.5 rounded-full">
             <MessageSquare className="w-3.5 h-3.5" />
             Dedicated Support Desk
@@ -170,7 +169,7 @@ export const ContactPage = () => {
 
             <button
               type="submit"
-              className="sx-shimmer-btn w-full py-3.5 bg-gradient-to-r from-[#0B1F33] via-[#07549A] to-[#059669] hover:opacity-95 text-white font-extrabold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-[#07549A] hover:bg-[#0B1F33] text-white font-extrabold text-sm rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>Send Message</span>

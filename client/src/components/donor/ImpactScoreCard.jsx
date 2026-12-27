@@ -20,8 +20,7 @@ export const ImpactScoreCard = ({ totalMoney = 0, totalItems = 0, completedClaim
     : Math.min(100, Math.max(0, Math.round((score / tier.next) * 100)));
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all sx-fade-up sx-delay-1 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-72 h-40 bg-gradient-to-bl from-emerald-50 via-sky-50/40 to-transparent pointer-events-none" />
+    <div className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-sm relative overflow-hidden">
       <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         {/* Left: Score & Tier */}
         <div>
@@ -64,7 +63,7 @@ export const ImpactScoreCard = ({ totalMoney = 0, totalItems = 0, completedClaim
 
           <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
             <div
-              className="h-full sx-progress-fill rounded-full transition-all duration-700"
+              className="h-full sx-progress-bar rounded-full transition-[width] duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

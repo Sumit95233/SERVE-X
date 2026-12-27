@@ -119,11 +119,9 @@ export const NgoDashboard = () => {
   return (
     <div className="space-y-6">
       {/* 1. EXECUTIVE DARK HERO BANNER */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white p-6 sm:p-8 shadow-xl shadow-slate-950/15 border border-white/10 sx-fade-up">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white p-6 sm:p-8 shadow-xl shadow-slate-950/15 border border-white/10">
         {/* Architectural Grid & Floating Ambient Glow */}
         <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/12 rounded-full blur-3xl pointer-events-none sx-float-slow" />
-        <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none sx-float-alt" />
 
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           {/* Organization Identity */}
@@ -150,7 +148,7 @@ export const NgoDashboard = () => {
                 {isVerified ? (
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1 rounded-full">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                     </span>
                     <span>Verified Partner</span>
@@ -189,14 +187,14 @@ export const NgoDashboard = () => {
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
               to="/ngo/campaigns"
-              className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-orange-500/20 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-orange-500/20 transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <Flame className="w-4 h-4 text-white" />
               <span>+ New Campaign</span>
             </Link>
             <Link
               to="/ngo/requirements"
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-emerald-600/20 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>+ Post Need</span>
@@ -250,7 +248,7 @@ export const NgoDashboard = () => {
             {stats.activeCampaigns} <span className="text-base font-semibold text-slate-400 font-sans">Live</span>
           </div>
           <div className="text-xs font-semibold text-slate-600 flex items-center gap-1.5 mt-1">
-            <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-orange-500"></span>
             <span>Accepting Public Donations</span>
           </div>
         </div>

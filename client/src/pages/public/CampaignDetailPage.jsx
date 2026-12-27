@@ -312,7 +312,7 @@ export const CampaignDetailPage = () => {
 
                 <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden mb-2">
                   <div
-                    className="h-full sx-progress-fill rounded-full transition-all duration-700"
+                    className="h-full sx-progress-bar rounded-full"
                     style={{ width: `${campaign.progressPercentage || 0}%` }}
                   />
                 </div>
@@ -452,7 +452,7 @@ export const CampaignDetailPage = () => {
                   <button
                     type="submit"
                     disabled={donating}
-                    className="sx-shimmer-btn w-full py-3.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-black text-sm rounded-xl shadow-md transition disabled:opacity-50 mt-4 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-black text-sm rounded-xl shadow-md transition disabled:opacity-50 mt-4 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Lock className="w-4 h-4" />
                     {donating ? 'Initializing...' : `Proceed to Pay ₹${Number(amount || 0).toLocaleString('en-IN')}`}
