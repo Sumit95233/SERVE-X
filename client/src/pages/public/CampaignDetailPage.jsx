@@ -312,7 +312,7 @@ export const CampaignDetailPage = () => {
 
                 <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden mb-2">
                   <div
-                    className="h-full bg-gradient-to-r from-[#07549A] to-[#00B98B] rounded-full"
+                    className="h-full sx-progress-fill rounded-full transition-all duration-700"
                     style={{ width: `${campaign.progressPercentage || 0}%` }}
                   />
                 </div>
@@ -452,7 +452,7 @@ export const CampaignDetailPage = () => {
                   <button
                     type="submit"
                     disabled={donating}
-                    className="w-full py-3.5 bg-[#00B98B] hover:bg-[#009E77] text-white font-black text-sm rounded-xl shadow-md transition disabled:opacity-50 mt-4 flex items-center justify-center gap-2 cursor-pointer"
+                    className="sx-shimmer-btn w-full py-3.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-black text-sm rounded-xl shadow-md transition disabled:opacity-50 mt-4 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Lock className="w-4 h-4" />
                     {donating ? 'Initializing...' : `Proceed to Pay ₹${Number(amount || 0).toLocaleString('en-IN')}`}
@@ -496,7 +496,7 @@ export const CampaignDetailPage = () => {
                           <div className="text-gray-500 italic mt-0.5 line-clamp-1">"{sup.message}"</div>
                         )}
                       </div>
-                      <div className="font-extrabold text-[#00B98B] text-xs shrink-0 ml-2">
+                      <div className="font-extrabold text-[#059669] text-xs shrink-0 ml-2 tabular-nums">
                         ₹{Number(sup.amount).toLocaleString('en-IN')}
                       </div>
                     </div>

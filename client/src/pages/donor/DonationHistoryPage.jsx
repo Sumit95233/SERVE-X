@@ -173,7 +173,7 @@ export const DonationHistoryPage = () => {
                             <td className="py-4 text-gray-600">
                               {d.ngoId?.organizationName || 'Verified NGO'}
                             </td>
-                            <td className="py-4 font-extrabold text-[#00B98B] text-sm">
+                            <td className="py-4 font-extrabold text-[#059669] text-sm">
                               ₹{d.amount.toLocaleString('en-IN')}
                             </td>
                             <td className="py-4 text-gray-500">
@@ -212,7 +212,7 @@ export const DonationHistoryPage = () => {
             {(activeTab === 'all' || activeTab === 'items') && (
               <div className="bg-white rounded-3xl p-6 border border-[#E5EAF0] shadow-xs">
                 <h3 className="font-bold text-base text-[#101828] mb-4 flex items-center gap-2">
-                  <Package className="w-5 h-5 text-[#00B98B]" />
+                  <Package className="w-5 h-5 text-[#059669]" />
                   Physical Item Donations
                 </h3>
 

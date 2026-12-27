@@ -36,19 +36,20 @@ export const AdminLayout = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent w-full max-w-full overflow-x-hidden">
-      <header className="sticky top-0 z-50 bg-[#101828] text-white border-b border-gray-800 shadow-md w-full max-w-full overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <header className="sticky top-0 z-50 bg-[#0B1F33]/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg w-full max-w-full overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link to="/admin/dashboard" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-sm">
+            <Link to="/admin/dashboard" className="flex items-center gap-2.5 group">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#059669] to-[#07549A] flex items-center justify-center shadow-sm ring-1 ring-white/20 group-hover:scale-105 transition-transform">
                 <ShieldCheck className="w-5 h-5 text-white" />
               </div>
-              <span className="text-2xl font-black tracking-tight text-white">
-                Serve<span className="text-[#00B98B]">X</span>
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-white">
+                Serve<span className="text-emerald-400">X</span>
               </span>
             </Link>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 bg-indigo-950 text-indigo-300 border border-indigo-800 rounded-full text-xs font-bold uppercase tracking-wider">
-              🛡️ System Administration
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 rounded-full text-[10px] font-extrabold uppercase tracking-widest">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Admin Console
             </span>
           </div>
 
@@ -60,10 +61,10 @@ export const AdminLayout = () => {
                   key={item.path}
                   to={item.path}
                   className={({ isActive }) =>
-                    `flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                    `flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                       isActive
-                        ? 'bg-gray-800 text-white shadow-xs'
-                        : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                        ? 'bg-white/15 text-emerald-300 border border-white/15 shadow-xs'
+                        : 'text-slate-300 hover:text-white hover:bg-white/10'
                     }`
                   }
                 >
@@ -77,11 +78,11 @@ export const AdminLayout = () => {
           <div className="flex items-center gap-3">
             <div className="hidden sm:block text-right">
               <div className="text-xs font-bold text-white">{user?.fullName || 'Administrator'}</div>
-              <div className="text-[10px] text-indigo-400 uppercase tracking-widest font-bold">Root Admin</div>
+              <div className="text-[10px] text-emerald-400 uppercase tracking-widest font-bold">Root Admin</div>
             </div>
             <button
               onClick={handleSignOut}
-              className="p-2 text-gray-400 hover:text-red-400 hover:bg-gray-800 rounded-xl transition"
+              className="p-2 text-slate-300 hover:text-rose-400 hover:bg-white/10 rounded-xl transition cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="w-5 h-5" />
@@ -96,15 +97,15 @@ export const AdminLayout = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-gray-900 border-t border-gray-800 px-4 py-3 space-y-1">
+          <div className="lg:hidden bg-[#071524] border-t border-white/10 px-4 py-3 space-y-1 animate-in slide-in-from-top-2 duration-150">
             {adminLinks.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `block px-3 py-2 rounded-lg text-sm font-semibold ${
-                    isActive ? 'bg-gray-800 text-white' : 'text-gray-400 hover:text-white'
+                  `block px-3 py-2 rounded-xl text-sm font-bold ${
+                    isActive ? 'bg-white/15 text-emerald-300' : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`
                 }
               >

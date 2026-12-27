@@ -152,39 +152,47 @@ export const DonorDashboard = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Compact Welcome Hero — Navy-to-Teal Gradient */}
-      <div className="bg-gradient-to-r from-[#102A43] via-[#07549A] to-[#0F9D8A] rounded-[20px] p-6 sm:p-8 min-h-[180px] text-white shadow-[0_8px_24px_rgba(16,42,67,0.08)] flex flex-col justify-between relative overflow-hidden">
+      {/* 1. Executive Midnight-Navy Welcome Hero */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] rounded-3xl p-6 sm:p-8 min-h-[196px] text-white shadow-xl shadow-slate-950/15 border border-white/10 flex flex-col justify-between sx-fade-up">
+        <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
+        <div className="absolute -top-20 right-10 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="absolute -bottom-24 left-1/3 w-72 h-72 bg-sky-400/15 rounded-full blur-3xl pointer-events-none sx-float-alt" />
+
         <div className="max-w-2xl relative z-10">
-          <h1 className="text-[26px] sm:text-[30px] font-bold text-white leading-tight mb-2">
-            Be the Unsung Hero
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-widest mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Donor Impact Workspace</span>
+          </div>
+          <h1 className="text-2xl sm:text-[32px] font-black text-white tracking-tight leading-tight mb-2">
+            Be the Unsung <span className="sx-gradient-text-dark">Hero</span>
           </h1>
-          <p className="text-[14px] sm:text-[15px] text-[#E5EEF8] leading-relaxed">
-            Welcome back, <strong className="text-white font-bold">{user?.fullName || 'Friend'}</strong>. Your generosity creates real impact. Discover meaningful causes and make every contribution count.
+          <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+            Welcome back, <strong className="text-white font-bold">{user?.fullName || 'Friend'}</strong>. Track your contributions, download SHA-256 verified 80G receipts, and keep changing lives.
           </p>
         </div>
 
-        <div className="mt-5 relative z-10 flex flex-wrap items-center gap-3">
+        <div className="mt-6 relative z-10 flex flex-wrap items-center gap-2.5">
           <Link
             to="/donor/donate-items"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-[#07549A] hover:bg-[#F8FAFC] rounded-[10px] text-xs font-bold transition shadow-xs focus:outline-none focus:ring-2 focus:ring-[#84ADFF]"
+            className="sx-shimmer-btn inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white rounded-xl text-xs font-extrabold transition shadow-md shadow-emerald-950/30 hover:-translate-y-0.5"
           >
-            <PackagePlus className="w-4 h-4 text-[#07549A]" />
+            <PackagePlus className="w-4 h-4" />
             <span>Donate Items</span>
           </Link>
 
           <Link
             to="/campaigns"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-[10px] text-xs font-bold transition backdrop-blur-xs focus:outline-none focus:ring-2 focus:ring-[#84ADFF]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold transition backdrop-blur-md hover:-translate-y-0.5"
           >
-            <HeartHandshake className="w-4 h-4" />
+            <HeartHandshake className="w-4 h-4 text-emerald-300" />
             <span>Support Campaigns</span>
           </Link>
 
           <Link
             to="/donor/impact"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-[10px] text-xs font-bold transition backdrop-blur-xs focus:outline-none focus:ring-2 focus:ring-[#84ADFF]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold transition backdrop-blur-md hover:-translate-y-0.5"
           >
-            <Heart className="w-4 h-4 text-emerald-300" />
+            <Heart className="w-4 h-4 text-sky-300" />
             <span>View My Impact</span>
           </Link>
         </div>
@@ -198,78 +206,78 @@ export const DonorDashboard = () => {
       />
 
       {/* 3. Four Contribution KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sx-fade-up sx-delay-2">
         {/* Card 1: Total Contributed */}
-        <div className="bg-white border border-[#E1E8F0] rounded-2xl p-5 min-h-[142px] shadow-[0_2px_8px_rgba(16,42,67,0.03)] flex flex-col justify-between hover:shadow-md hover:border-[#BFDBFE] transition-all">
+        <div className="sx-card rounded-2xl p-5 min-h-[142px] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#7B8CA4] uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
               Total Contributed
             </span>
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#EAF3FF] to-[#D5E7FF] text-[#07549A] flex items-center justify-center ring-1 ring-[#BFDBFE]/60 shadow-xs">
-              <IndianRupee className="w-5 h-5 font-bold" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#07549A] to-[#0B1F33] text-white flex items-center justify-center shadow-sm">
+              <IndianRupee className="w-5 h-5" />
             </div>
           </div>
           <div>
-            <div className="text-2xl font-black text-[#102A43] mt-2 tabular-nums">
+            <div className="text-2xl font-black text-[#0B1F33] mt-2 tabular-nums">
               ₹{stats.totalMoney.toLocaleString('en-IN')}
             </div>
-            <div className="flex items-center gap-1 text-[11px] text-[#059669] font-semibold mt-1">
+            <div className="flex items-center gap-1 text-[11px] text-[#059669] font-bold mt-1">
               <span>Verified financial gifts</span>
             </div>
           </div>
         </div>
 
         {/* Card 2: Physical Items */}
-        <div className="bg-white border border-[#E1E8F0] rounded-2xl p-5 min-h-[142px] shadow-[0_2px_8px_rgba(16,42,67,0.03)] flex flex-col justify-between hover:shadow-md hover:border-[#A6F4C5] transition-all">
+        <div className="sx-card sx-card-emerald rounded-2xl p-5 min-h-[142px] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#7B8CA4] uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
               Physical Items
             </span>
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#E6F8F0] to-[#CCF3E1] text-[#059669] flex items-center justify-center ring-1 ring-[#A6F4C5]/60 shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#059669] to-[#0D9488] text-white flex items-center justify-center shadow-sm">
               <Package className="w-5 h-5" />
             </div>
           </div>
           <div>
-            <div className="text-2xl font-black text-[#102A43] mt-2 tabular-nums">
+            <div className="text-2xl font-black text-[#0B1F33] mt-2 tabular-nums">
               {stats.totalItems}
             </div>
-            <p className="text-[11px] text-[#526780] mt-1 font-medium">Physical items donated</p>
+            <p className="text-[11px] text-slate-500 mt-1 font-medium">Physical items donated</p>
           </div>
         </div>
 
         {/* Card 3: Causes Supported */}
-        <div className="bg-white border border-[#E1E8F0] rounded-2xl p-5 min-h-[142px] shadow-[0_2px_8px_rgba(16,42,67,0.03)] flex flex-col justify-between hover:shadow-md hover:border-[#FBCFE8] transition-all">
+        <div className="sx-card rounded-2xl p-5 min-h-[142px] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#7B8CA4] uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
               Causes Supported
             </span>
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FDF2F8] to-[#FCE7F3] text-[#DB2777] flex items-center justify-center ring-1 ring-[#FBCFE8]/60 shadow-xs">
-              <Heart className="w-5 h-5 fill-[#DB2777]" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-sm">
+              <Heart className="w-5 h-5 fill-white" />
             </div>
           </div>
           <div>
-            <div className="text-2xl font-black text-[#102A43] mt-2 tabular-nums">
+            <div className="text-2xl font-black text-[#0B1F33] mt-2 tabular-nums">
               {stats.distinctCauses}
             </div>
-            <p className="text-[11px] text-[#526780] mt-1 font-medium">Distinct qualifying campaigns</p>
+            <p className="text-[11px] text-slate-500 mt-1 font-medium">Distinct qualifying campaigns</p>
           </div>
         </div>
 
         {/* Card 4: Lives Impacted */}
-        <div className="bg-white border border-[#E1E8F0] rounded-2xl p-5 min-h-[142px] shadow-[0_2px_8px_rgba(16,42,67,0.03)] flex flex-col justify-between hover:shadow-md hover:border-[#99F6E4] transition-all">
+        <div className="sx-card sx-card-emerald rounded-2xl p-5 min-h-[142px] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-[#7B8CA4] uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
               Lives Impacted
             </span>
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#F0FDF4] to-[#DCFCE7] text-[#0F766E] flex items-center justify-center ring-1 ring-[#99F6E4]/60 shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0F766E] to-[#07549A] text-white flex items-center justify-center shadow-sm">
               <Users className="w-5 h-5" />
             </div>
           </div>
           <div>
-            <div className="text-2xl font-black text-[#102A43] mt-2 tabular-nums">
+            <div className="text-2xl font-black text-[#0B1F33] mt-2 tabular-nums">
               {stats.livesTouched}
             </div>
-            <p className="text-[11px] text-[#526780] mt-1 font-medium">Direct beneficiaries (Estimated)</p>
+            <p className="text-[11px] text-slate-500 mt-1 font-medium">Direct beneficiaries (Est.)</p>
           </div>
         </div>
       </div>

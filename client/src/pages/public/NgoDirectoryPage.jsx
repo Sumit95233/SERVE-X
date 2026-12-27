@@ -265,81 +265,77 @@ export const NgoDirectoryPage = () => {
 
   return (
     <div className="min-h-screen bg-[#F4F7FB] w-full max-w-full overflow-x-hidden">
-      {/* 1. UPGRADED PREMIUM DIRECTORY HERO */}
-      <section className="relative bg-gradient-to-b from-white via-[#F8FAFD] to-[#F1F5F9] border-b border-[#E2E8F0] pt-10 pb-9 px-4 sm:px-6 lg:px-8 text-center w-full max-w-full overflow-hidden">
-        {/* Subtle decorative glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-36 bg-gradient-to-r from-blue-100/50 via-emerald-100/40 to-indigo-100/50 blur-3xl pointer-events-none -z-0" />
+      {/* 1. EXECUTIVE MIDNIGHT DIRECTORY HERO */}
+      <section className="relative bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white border-b border-white/10 pt-12 pb-11 px-4 sm:px-6 lg:px-8 text-center w-full max-w-full overflow-hidden">
+        <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
+        <div className="absolute -top-24 left-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="absolute -bottom-24 right-1/4 w-80 h-80 bg-sky-400/15 rounded-full blur-3xl pointer-events-none sx-float-alt" />
 
-        <div className="relative z-10 max-w-[840px] mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50/90 text-[#07549A] border border-blue-200/90 text-xs font-bold tracking-wide shadow-2xs">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Govt Darpan & 80G Audited Organizations</span>
+        <div className="relative z-10 max-w-[860px] mx-auto space-y-3.5 sx-fade-up">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold uppercase tracking-wider backdrop-blur-md">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>Govt DARPAN &amp; 80G Audited Organizations</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#14263D] tracking-tight">
-            Discover NGOs Making a Difference
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            Discover NGOs Making a <span className="sx-gradient-text-dark">Difference</span>
           </h1>
 
-          <p className="text-xs sm:text-sm text-[#526780] leading-relaxed max-w-2xl mx-auto font-medium">
-            Connect directly with verified non-profits across all 36 States & UTs of India. Support critical grassroots missions, track real-time fundraisers, and obtain instant Section 80G tax exemption receipts.
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto font-medium">
+            Connect directly with verified non-profits across all 36 States &amp; UTs of India. Support critical grassroots missions, track real-time fundraisers, and receive instant Section 80G PDF receipts.
           </p>
         </div>
 
-        {/* 2. TAGDA SUMMARY METRICS CARDS */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl mx-auto mt-7 text-left">
-          {/* Stat 1: Verified Non-Profits */}
-          <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-emerald-100 p-4 shadow-[0_4px_16px_rgba(5,150,105,0.06)] hover:border-emerald-300 transition-all flex items-center gap-3.5 group">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+        {/* 2. GLASS SUMMARY METRICS DECK */}
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl mx-auto mt-8 text-left sx-fade-up sx-delay-1">
+          <div className="sx-glass-dark rounded-2xl p-4 hover:border-emerald-400/40 transition-all flex items-center gap-3.5 group">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-2xl font-black text-slate-900 tabular-nums">
+                <span className="text-2xl font-black text-white tabular-nums">
                   {summary.totalVerifiedNgos || 366}
                 </span>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                  100% Audited
+                <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded border border-emerald-400/30">
+                  Audited
                 </span>
               </div>
-              <div className="text-xs text-slate-600 font-semibold mt-0.5">
+              <div className="text-xs text-slate-300 font-semibold mt-0.5">
                 Verified Organizations
               </div>
             </div>
           </div>
 
-          {/* Stat 2: Pan-India States & Cities */}
-          <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-blue-100 p-4 shadow-[0_4px_16px_rgba(7,84,154,0.06)] hover:border-blue-300 transition-all flex items-center gap-3.5 group">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-[#07549A] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="sx-glass-dark rounded-2xl p-4 hover:border-sky-400/40 transition-all flex items-center gap-3.5 group">
+            <div className="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <MapPin className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-2xl font-black text-[#07549A] tabular-nums">
-                  {summary.statesRepresented || 36} States & UTs
-                </span>
-              </div>
-              <div className="text-xs text-slate-600 font-semibold mt-0.5">
+              <span className="text-2xl font-black text-white tabular-nums">
+                {summary.statesRepresented || 36} States &amp; UTs
+              </span>
+              <div className="text-xs text-slate-300 font-semibold mt-0.5">
                 Across {summary.citiesRepresented || 350}+ Indian Cities
               </div>
             </div>
           </div>
 
-          {/* Stat 3: Active Campaigns */}
-          <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-amber-100 p-4 shadow-[0_4px_16px_rgba(217,119,6,0.06)] hover:border-amber-300 transition-all flex items-center gap-3.5 group">
-            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="sx-glass-dark rounded-2xl p-4 hover:border-amber-400/40 transition-all flex items-center gap-3.5 group">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Flame className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-2xl font-black text-amber-600 tabular-nums">
+                <span className="text-2xl font-black text-white tabular-nums">
                   {summary.totalActiveCampaigns || 365}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-400/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                   Live
                 </span>
               </div>
-              <div className="text-xs text-slate-600 font-semibold mt-0.5">
+              <div className="text-xs text-slate-300 font-semibold mt-0.5">
                 Active Fundraisers
               </div>
             </div>

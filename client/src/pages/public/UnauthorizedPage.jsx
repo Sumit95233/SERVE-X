@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { ShieldAlert, ArrowLeft, LogOut, Compass, Building2, User } from 'lucide-react';
+import { ShieldAlert, LogOut, Building2, User, ArrowRight, Lock } from 'lucide-react';
 
 export const UnauthorizedPage = () => {
   const { user, logout } = useAuth();
@@ -18,7 +18,7 @@ export const UnauthorizedPage = () => {
   const getDashboardName = () => {
     if (!user) return 'Sign In';
     if (user.role === 'ngo') return 'NGO Dashboard';
-    if (user.role === 'admin') return 'Admin Dashboard';
+    if (user.role === 'admin') return 'Admin Console';
     return 'Donor Dashboard';
   };
 
@@ -31,58 +31,64 @@ export const UnauthorizedPage = () => {
   };
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 py-16">
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-gray-100 p-8 text-center">
-        <div className="w-16 h-16 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-sm">
-          <ShieldAlert className="w-8 h-8" />
-        </div>
-
-        <span className="px-3 py-1 bg-rose-100 text-rose-800 text-xs font-bold rounded-full uppercase tracking-wider">
-          Access Restricted
-        </span>
-
-        <h1 className="text-2xl font-black text-[#101828] mt-4 mb-2">
-          Strict Role Separation
-        </h1>
-
-        <p className="text-sm text-[#64748B] leading-relaxed mb-6">
-          You are currently signed in as <strong className="text-[#101828] font-semibold">{user?.fullName || 'User'}</strong> ({roleLabel}).
-          For security and privacy, Donors and NGOs have completely separated interfaces and permissions.
-        </p>
-
-        <div className="p-4 bg-[#F8FAFC] rounded-2xl border border-gray-100 mb-6 text-left">
-          <div className="text-xs text-[#64748B] font-medium">Attempted route:</div>
-          <div className="text-xs font-mono font-bold text-gray-800 truncate mt-0.5">
-            {attemptedPath}
-          </div>
-          <div className="text-xs text-[#07549A] mt-2 font-medium">
-            Please use your designated role dashboard to access features permitted for your account.
+    <div className="min-h-[78vh] flex items-center justify-center px-4 py-16 bg-[#F4F7FB] sx-dot-grid">
+      <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl shadow-slate-900/10 border border-slate-200/80 overflow-hidden sx-fade-up">
+        {/* Midnight Navy Top Accent Header */}
+        <div className="bg-gradient-to-br from-[#0B1F33] to-[#102A43] p-6 text-center text-white relative overflow-hidden">
+          <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="w-16 h-16 bg-rose-500/20 border border-rose-400/40 text-rose-300 rounded-2xl flex items-center justify-center mb-3 shadow-lg">
+              <ShieldAlert className="w-8 h-8" />
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-500/20 border border-rose-400/30 text-rose-200 text-[10px] font-extrabold rounded-full uppercase tracking-widest">
+              <Lock className="w-3 h-3" />
+              Access Restricted
+            </span>
+            <h1 className="text-2xl font-black text-white mt-3 tracking-tight">
+              Strict Role Separation
+            </h1>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <Link
-            to={getDashboardPath()}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#07549A] hover:bg-[#003B64] text-white rounded-xl font-bold text-sm shadow-sm transition"
-          >
-            {user?.role === 'ngo' ? <Building2 className="w-4 h-4" /> : <User className="w-4 h-4" />}
-            <span>Go to My {getDashboardName()}</span>
-          </Link>
+        <div className="p-7 text-center">
+          <p className="text-sm text-slate-600 leading-relaxed mb-5">
+            You are signed in as <strong className="text-[#0B1F33] font-bold">{user?.fullName || 'User'}</strong> ({roleLabel}).
+            For data safety, Donor, NGO, and Admin workspaces are strictly isolated.
+          </p>
 
-          <button
-            onClick={handleSwitchAccount}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-gray-50 hover:bg-gray-100 text-gray-700 rounded-xl font-semibold text-sm border border-gray-200 transition"
-          >
-            <LogOut className="w-4 h-4 text-gray-500" />
-            <span>Sign In to Another Account</span>
-          </button>
+          <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 mb-6 text-left">
+            <div className="text-[10px] uppercase tracking-wider text-slate-400 font-extrabold">Attempted Route</div>
+            <div className="text-xs font-mono font-bold text-[#0B1F33] truncate mt-1">
+              {attemptedPath}
+            </div>
+          </div>
 
-          <Link
-            to="/"
-            className="text-xs font-semibold text-[#64748B] hover:text-[#101828] pt-2"
-          >
-            Return to Homepage
-          </Link>
+          <div className="flex flex-col gap-3">
+            <Link
+              to={getDashboardPath()}
+              className="sx-shimmer-btn w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#07549A] hover:bg-[#0B1F33] text-white rounded-xl font-extrabold text-sm shadow-sm transition"
+            >
+              {user?.role === 'ngo' ? <Building2 className="w-4 h-4" /> : <User className="w-4 h-4" />}
+              <span>Go to {getDashboardName()}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={handleSwitchAccount}
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl font-bold text-xs border border-slate-200 transition cursor-pointer"
+            >
+              <LogOut className="w-4 h-4 text-slate-500" />
+              <span>Sign In to Another Account</span>
+            </button>
+
+            <Link
+              to="/"
+              className="text-xs font-bold text-slate-500 hover:text-[#0B1F33] pt-1 transition-colors"
+            >
+              Return to Homepage
+            </Link>
+          </div>
         </div>
       </div>
     </div>

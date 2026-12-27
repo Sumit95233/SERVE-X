@@ -118,11 +118,12 @@ export const NgoDashboard = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. EXECUTIVE DARK HERO BANNER (Clean, Tagda & Modern) */}
-      <div className="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-xl shadow-slate-950/10 border border-slate-800">
-        {/* Subtle Ambient Radial Glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* 1. EXECUTIVE DARK HERO BANNER */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white p-6 sm:p-8 shadow-xl shadow-slate-950/15 border border-white/10 sx-fade-up">
+        {/* Architectural Grid & Floating Ambient Glow */}
+        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/12 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none sx-float-alt" />
 
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
           {/* Organization Identity */}

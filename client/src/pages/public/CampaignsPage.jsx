@@ -172,44 +172,47 @@ export const CampaignsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] py-8 sm:py-10 w-full max-w-full overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full max-w-full">
-        {/* 1. HERO TITLE & STATS DECK */}
-        <div className="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
-                <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse"></span>
+    <div className="min-h-screen bg-[#F4F7FB] py-7 sm:py-9 w-full max-w-full overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 w-full max-w-full">
+        {/* 1. EXECUTIVE MIDNIGHT HERO & STATS DECK */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white rounded-3xl border border-white/10 p-6 sm:p-9 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 sx-fade-up">
+          <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
+          <div className="absolute -top-24 right-0 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+
+          <div className="relative z-10 space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>All-India Verified Fundraisers</span>
               </span>
-              <span className="text-xs text-[#64748B] font-semibold">
-                36 States & UTs • 100% On-Ground Verified
+              <span className="text-xs text-slate-300 font-semibold">
+                36 States &amp; UTs • 100% On-Ground Verified
               </span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
-              Active Humanitarian Campaigns
+            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              Active Humanitarian <span className="sx-gradient-text-dark">Campaigns</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Explore and fund grassroots initiatives across India. Every contribution delivers direct on-ground aid with instant Section 80G tax receipts.
             </p>
           </div>
 
-          {/* Quick Metrics Badge (Responsive Grid on Mobile) */}
-          <div className="grid grid-cols-2 sm:flex sm:items-center gap-3 w-full sm:w-auto shrink-0">
-            <div className="px-4 py-3 sm:px-5 sm:py-3.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-2xl text-center flex-1 sm:min-w-[130px]">
-              <div className="text-xl sm:text-2xl font-black text-[#07549A] tabular-nums">
+          {/* Glass Metrics Deck */}
+          <div className="relative z-10 grid grid-cols-2 sm:flex sm:items-center gap-3 w-full sm:w-auto shrink-0">
+            <div className="sx-glass-dark px-5 py-4 rounded-2xl text-center flex-1 sm:min-w-[140px]">
+              <div className="text-2xl font-black text-white tabular-nums">
                 {pagination.total || 365}
               </div>
-              <div className="text-[10px] sm:text-[11px] font-bold text-[#64748B] uppercase tracking-wider mt-0.5">
+              <div className="text-[10px] font-extrabold text-slate-300 uppercase tracking-wider mt-0.5">
                 Campaigns Active
               </div>
             </div>
-            <div className="px-4 py-3 sm:px-5 sm:py-3.5 bg-[#ECFDF5] border border-[#A7F3D0] rounded-2xl text-center flex-1 sm:min-w-[130px]">
-              <div className="text-xl sm:text-2xl font-black text-[#065F46] tabular-nums">
+            <div className="sx-glass-dark px-5 py-4 rounded-2xl text-center flex-1 sm:min-w-[140px] border-emerald-400/30">
+              <div className="text-2xl font-black text-emerald-300 tabular-nums">
                 50%
               </div>
-              <div className="text-[10px] sm:text-[11px] font-bold text-[#065F46] uppercase tracking-wider mt-0.5">
-                80G Tax Exemption
+              <div className="text-[10px] font-extrabold text-emerald-200 uppercase tracking-wider mt-0.5">
+                80G Tax Savings
               </div>
             </div>
           </div>

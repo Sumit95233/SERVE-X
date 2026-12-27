@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
 import { useAuth } from '../../context/AuthContext';
@@ -9,26 +9,59 @@ import {
   ShieldCheck,
   Package,
   IndianRupee,
-  Users,
-  Search,
   Sparkles,
   CheckCircle2,
-  HelpCircle,
   ChevronDown,
   Clock,
-  ArrowUpRight,
   Building2,
   HeartHandshake,
   LayoutDashboard,
-  PackagePlus,
   Utensils,
   Shirt,
   BookOpen,
   HeartPulse,
   Gamepad2,
   Laptop,
+  Lock,
+  Award,
+  Users,
+  ArrowUpRight,
+  Zap,
 } from 'lucide-react';
 import { StatusBadge } from '../../components/common/StatusBadge';
+
+// Smooth GPU-friendly animated counter for live stats
+const AnimatedNumber = ({ value, suffix = '+' }) => {
+  const [display, setDisplay] = useState(0);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    const target = Math.max(0, Number(value) || 0);
+    const start = performance.now();
+    const duration = 900;
+
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(target * eased));
+      if (progress < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [value]);
+
+  return (
+    <span className="tabular-nums">
+      {display.toLocaleString('en-IN')}
+      {suffix}
+    </span>
+  );
+};
 
 export const LandingPage = () => {
   const { user, isAuthenticated } = useAuth();
@@ -41,7 +74,7 @@ export const LandingPage = () => {
     peopleSupported: 148,
   });
   const [loading, setLoading] = useState(true);
-  const [faqOpen, setFaqOpen] = useState(null);
+  const [faqOpen, setFaqOpen] = useState(0);
 
   useEffect(() => {
     const fetchLandingData = async () => {
@@ -84,94 +117,105 @@ export const LandingPage = () => {
     fetchLandingData();
   }, []);
 
+  const dashboardPath =
+    user?.role === 'ngo'
+      ? '/ngo/dashboard'
+      : user?.role === 'admin'
+      ? '/admin/dashboard'
+      : '/donor/dashboard';
+
   const categories = [
-    { name: 'Food', count: '140+ Needs', icon: Utensils, color: 'bg-amber-50 text-amber-600 ring-amber-200/80', desc: 'Grains, mid-day meals, dry rations' },
-    { name: 'Clothes', count: '95+ Needs', icon: Shirt, color: 'bg-blue-50 text-blue-600 ring-blue-200/80', desc: 'Warm blankets, winter wear, uniform sets' },
-    { name: 'Books', count: '60+ Needs', icon: BookOpen, color: 'bg-indigo-50 text-indigo-600 ring-indigo-200/80', desc: 'School textbooks, encyclopedias, stationery' },
-    { name: 'Medicine', count: '45+ Needs', icon: HeartPulse, color: 'bg-rose-50 text-rose-600 ring-rose-200/80', desc: 'First aid kits, wheelchairs, health supplies' },
-    { name: 'Toys', count: '30+ Needs', icon: Gamepad2, color: 'bg-purple-50 text-purple-600 ring-purple-200/80', desc: 'Educational toys, sports kits, games' },
-    { name: 'Electronics', count: '25+ Needs', icon: Laptop, color: 'bg-emerald-50 text-emerald-600 ring-emerald-200/80', desc: 'Refurbished laptops, tablets, chargers' },
+    { name: 'Food', count: '140+ Needs', icon: Utensils, color: 'from-amber-50 to-orange-50 text-amber-600 ring-amber-200/80' },
+    { name: 'Clothes', count: '95+ Needs', icon: Shirt, color: 'from-sky-50 to-blue-50 text-[#07549A] ring-sky-200/80' },
+    { name: 'Books', count: '60+ Needs', icon: BookOpen, color: 'from-indigo-50 to-violet-50 text-indigo-600 ring-indigo-200/80' },
+    { name: 'Medicine', count: '45+ Needs', icon: HeartPulse, color: 'from-rose-50 to-pink-50 text-rose-600 ring-rose-200/80' },
+    { name: 'Toys', count: '30+ Needs', icon: Gamepad2, color: 'from-purple-50 to-fuchsia-50 text-purple-600 ring-purple-200/80' },
+    { name: 'Electronics', count: '25+ Needs', icon: Laptop, color: 'from-emerald-50 to-teal-50 text-[#059669] ring-emerald-200/80' },
   ];
 
   const faqs = [
     {
-      q: 'How does Serve-X verify partner NGOs?',
-      a: 'Every organization registered on Serve-X undergoes rigorous administrative verification. We validate their official government registration certificate, 12A/80G status, Darpan ID, and operational history before awarding the verified badge.',
+      q: 'How does ServeX verify partner NGOs?',
+      a: 'Every organization registered on ServeX undergoes rigorous administrative verification. We validate their official government registration certificate, 12A/80G status, NITI Aayog DARPAN ID, and operational history before awarding the verified badge.',
     },
     {
       q: 'Is my monetary donation eligible for tax deductions?',
-      a: 'Yes. All monetary donations made to verified partner NGOs generate an official Section 80G tax receipt that can be downloaded instantly from your donor dashboard.',
+      a: 'Yes. All monetary donations made to eligible verified partner NGOs generate an official Section 80G tax exemption receipt PDF with a SHA-256 verification digest that is emailed and available instantly for download.',
     },
     {
       q: 'How does physical item donation pickup work?',
-      a: 'When you list physical goods (such as clothes, books, or devices), nearby verified NGOs can submit a claim request. Once you approve their request, their verified volunteer team coordinates pickup at your specified availability slot.',
+      a: 'When you list physical goods (such as clothes, books, or devices), nearby verified NGOs submit a claim request. Your exact address remains concealed until you approve their request, after which their volunteer team coordinates doorstep pickup.',
     },
     {
       q: 'Can I choose to remain anonymous when donating?',
-      a: 'Yes. When contributing to any fundraising campaign, you can toggle the "Donate Anonymously" option. Your name will be hidden from public supporters lists while maintaining valid tax receipt generation.',
+      a: 'Yes. When contributing to any fundraising campaign, you can toggle the "Donate Anonymously" option. Your identity stays hidden from public leaderboards and supporter lists while still issuing a valid tax receipt to you.',
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC]">
-      {/* 1. HERO SECTION - Soft blue-to-mint gradient & navy headline */}
-      <section className="relative overflow-hidden pt-16 pb-24 lg:pt-20 lg:pb-32 bg-gradient-to-br from-[#E2F1FD] via-[#E8F8F5] to-[#DAF6EE]">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-white/40 blur-3xl pointer-events-none rounded-full" />
+    <div className="min-h-screen bg-[#F4F7FB]">
+      {/* 1. FLAGSHIP MIDNIGHT-NAVY HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-white/10">
+        {/* Architectural Grid + Floating Ambient Glow Orbs */}
+        <div className="absolute inset-0 sx-hero-grid opacity-55 pointer-events-none" />
+        <div className="absolute -top-28 left-1/4 w-[520px] h-[520px] bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+        <div className="absolute -bottom-32 right-1/6 w-[480px] h-[480px] bg-sky-400/20 rounded-full blur-3xl pointer-events-none sx-float-alt" />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          {/* Main Heading */}
-          <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-black tracking-tight text-[#101828] leading-[1.15] mb-6">
-            Bridging the Gap for{' '}
-            <span className="bg-gradient-to-r from-[#00B98B] to-[#009E77] bg-clip-text text-transparent">
-              Global Good.
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          {/* Top Live Status Pill */}
+          <div className="sx-fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold tracking-wide uppercase mb-6 backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
-          </h1>
+            <span>India&apos;s Verified Humanitarian Network</span>
+          </div>
 
-          {/* Subtitle */}
-          <p className="text-base sm:text-lg text-[#475467] max-w-2xl mx-auto leading-relaxed mb-10 font-medium">
-            Every helping hand can change a life. Connect with trusted NGOs, support families in need, and turn compassion into meaningful action.
-          </p>
-
-          {/* Authenticated User Greeting Pill */}
+          {/* Authenticated Greeting Pill */}
           {isAuthenticated && user && (
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-emerald-200 shadow-xs backdrop-blur-xs text-[#059669] text-xs font-bold mb-4 animate-in fade-in duration-200">
-              <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
-              <span>
-                Welcome back, <strong className="text-[#102A43]">{user.fullName || 'Champion'}</strong>!
+            <div className="sx-fade-up sx-delay-1 flex justify-center mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 backdrop-blur-md">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+                Welcome back, <strong className="text-white">{user.fullName || 'Champion'}</strong>
               </span>
             </div>
           )}
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          {/* Hero Headline */}
+          <h1 className="sx-fade-up sx-delay-1 text-4xl sm:text-6xl lg:text-[68px] font-black tracking-tight text-white leading-[1.08] mb-6 max-w-4xl mx-auto">
+            Bridging the Gap for{' '}
+            <span className="sx-gradient-text-dark">Global Good.</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="sx-fade-up sx-delay-2 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10 font-medium">
+            Connect directly with DARPAN-verified NGOs across India. Donate physical essentials or fund urgent causes with instant Section 80G tax receipts and end-to-end transparency.
+          </p>
+
+          {/* Primary CTAs */}
+          <div className="sx-fade-up sx-delay-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
             {isAuthenticated ? (
               <>
                 <Link
-                  to={
-                    user?.role === 'ngo'
-                      ? '/ngo/dashboard'
-                      : user?.role === 'admin'
-                      ? '/admin/dashboard'
-                      : '/donor/dashboard'
-                  }
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#07549A] hover:bg-[#06457E] text-white font-bold text-base rounded-full shadow-md hover:shadow-lg transition-all duration-200"
+                  to={dashboardPath}
+                  className="sx-shimmer-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-emerald-950/40 hover:-translate-y-0.5 transition-all"
                 >
                   <LayoutDashboard className="w-5 h-5" />
                   <span>
                     {user?.role === 'ngo'
-                      ? 'Go to NGO Portal'
+                      ? 'Open NGO Portal'
                       : user?.role === 'admin'
                       ? 'Admin Console'
-                      : 'Go to Donor Dashboard'}
+                      : 'Open Donor Dashboard'}
                   </span>
                   <ArrowRight className="w-5 h-5" />
                 </Link>
 
                 <Link
                   to={user?.role === 'ngo' ? '/ngo/requirements' : '/campaigns'}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white hover:bg-gray-50 text-[#101828] font-bold text-base rounded-full shadow-sm hover:shadow-md border border-gray-200 transition-all duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/15 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 backdrop-blur-md hover:-translate-y-0.5 transition-all"
                 >
-                  <HeartHandshake className="w-5 h-5 text-[#059669]" />
+                  <HeartHandshake className="w-5 h-5 text-emerald-300" />
                   <span>{user?.role === 'ngo' ? 'Post Requirements' : 'Explore Campaigns'}</span>
                 </Link>
               </>
@@ -179,257 +223,305 @@ export const LandingPage = () => {
               <>
                 <Link
                   to="/login"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#07549A] hover:bg-[#003B64] text-white font-bold text-base rounded-full shadow-md hover:shadow-lg transition-all duration-200"
+                  className="sx-shimmer-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-emerald-950/40 hover:-translate-y-0.5 transition-all"
                 >
-                  <span>Get Started</span>
+                  <span>Start Making Impact</span>
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link
                   to="/ngos"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-white hover:bg-gray-50 text-[#101828] font-bold text-base rounded-full shadow-sm hover:shadow-md border border-gray-100 transition-all duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/15 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 backdrop-blur-md hover:-translate-y-0.5 transition-all"
                 >
-                  Explore NGOs
+                  <Building2 className="w-5 h-5 text-sky-300" />
+                  <span>Explore Verified NGOs</span>
                 </Link>
               </>
             )}
           </div>
 
-          {/* Live Platform Impact Statistics Card */}
-          <div className="bg-white rounded-3xl shadow-[0_15px_40px_rgba(0,0,0,0.06)] border border-[#E5EAF0] p-6 sm:p-8 max-w-3xl mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
-              <div className="py-3 sm:py-0 sm:px-6 text-center">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#07549A] flex items-center justify-center mx-auto mb-2 shadow-xs">
+          {/* Live Database Metrics Glass Deck */}
+          <div className="sx-fade-up sx-delay-3 sx-glass-dark rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto shadow-2xl shadow-black/30">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+              <div className="py-4 sm:py-0 sm:px-6 text-center">
+                <div className="w-11 h-11 rounded-2xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center mx-auto mb-3">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <div className="text-3xl sm:text-4xl font-black text-[#07549A] mb-1 tabular-nums">
-                  {platformStats.verifiedNgos}+
+                <div className="text-3xl sm:text-4xl font-black text-white mb-1">
+                  <AnimatedNumber value={platformStats.verifiedNgos} />
                 </div>
-                <div className="text-xs sm:text-sm font-semibold text-[#64748B]">
-                  Verified NGOs
+                <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                  Verified NGO Partners
                 </div>
               </div>
-              <div className="py-3 sm:py-0 sm:px-6 text-center">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center mx-auto mb-2 shadow-xs">
+
+              <div className="py-4 sm:py-0 sm:px-6 text-center">
+                <div className="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mx-auto mb-3">
                   <HeartHandshake className="w-5 h-5" />
                 </div>
-                <div className="text-3xl sm:text-4xl font-black text-[#059669] mb-1 tabular-nums">
-                  {platformStats.successfulDonations}+
+                <div className="text-3xl sm:text-4xl font-black text-emerald-300 mb-1">
+                  <AnimatedNumber value={platformStats.successfulDonations} />
                 </div>
-                <div className="text-xs sm:text-sm font-semibold text-[#64748B]">
-                  Successful Donations
+                <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                  Verified Donations
                 </div>
               </div>
-              <div className="py-3 sm:py-0 sm:px-6 text-center">
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#101828] mb-1">
-                  {platformStats.peopleSupported}+
+
+              <div className="py-4 sm:py-0 sm:px-6 text-center">
+                <div className="w-11 h-11 rounded-2xl bg-teal-500/15 border border-teal-400/30 text-teal-300 flex items-center justify-center mx-auto mb-3">
+                  <Users className="w-5 h-5" />
                 </div>
-                <div className="text-xs sm:text-sm font-semibold text-[#64748B]">
-                  People Supported
+                <div className="text-3xl sm:text-4xl font-black text-white mb-1">
+                  <AnimatedNumber value={platformStats.peopleSupported} />
+                </div>
+                <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                  Lives Supported
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-center gap-2 text-[11px] text-gray-500 font-semibold text-center mt-5 pt-3.5 border-t border-gray-100">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Real-time platform metrics from active database records</span>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] text-slate-300 font-semibold mt-6 pt-4 border-t border-white/10">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Live Database Metrics
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                NITI Aayog DARPAN Checked
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-sky-300" />
+                Instant 80G Tax PDF
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-teal-300" />
+                Razorpay PCI-DSS Vault
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. THREE CORE WAYS TO SERVE */}
-
-      <section className="py-16 bg-white border-b border-[#E5EAF0]">
+      {/* 2. THREE MEANINGFUL WAYS TO SERVE */}
+      <section className="py-20 bg-white border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-[#00B98B] uppercase tracking-wider bg-emerald-50 px-3 py-1 rounded-full">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#059669] uppercase tracking-widest bg-emerald-50 border border-emerald-200/70 px-3.5 py-1 rounded-full">
+              <Zap className="w-3.5 h-3.5" />
               Direct Action Hub
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828] mt-2">
-              Three Meaningful Ways to Make a Difference
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0B1F33] tracking-tight mt-3">
+              Three Powerful Ways to Create Impact
             </h2>
+            <p className="text-sm sm:text-base text-slate-600 mt-3">
+              Choose how you want to help — physical goods rehoming, instant verified funds, or grassroots discovery.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-[#F8FAFC] rounded-3xl p-8 border border-gray-100 hover:border-[#00B98B]/30 hover:shadow-lg transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#E6F8F0] to-[#CCF3E1] text-[#059669] flex items-center justify-center mb-6 ring-1 ring-[#A6F4C5]/60 shadow-xs group-hover:scale-105 transition-transform">
-                <Package className="w-7 h-7" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <Link
+              to="/donor/donate-items"
+              className="sx-card sx-card-emerald rounded-3xl p-8 flex flex-col justify-between group"
+            >
+              <div>
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#059669] to-[#0D9488] text-white flex items-center justify-center mb-6 shadow-lg shadow-emerald-900/15 group-hover:scale-105 group-hover:rotate-3 transition-transform">
+                  <Package className="w-7 h-7" />
+                </div>
+                <span className="text-[10px] font-extrabold text-[#059669] uppercase tracking-widest">Zero-Waste Rehoming</span>
+                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2.5">Donate Physical Items</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  List gently used clothes, blankets, books, or gadgets. Address stays private until you approve a verified NGO pickup.
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-[#101828] mb-2">Donate Physical Items</h3>
-              <p className="text-sm text-[#64748B] leading-relaxed mb-6">
-                List gently used clothes, blankets, school books, or gadgets. Nearby verified NGOs arrange direct pickup.
-              </p>
-              <Link
-                to="/donor/donate-items"
-                className="inline-flex items-center text-sm font-bold text-[#00B98B] hover:text-emerald-700 gap-1.5"
-              >
-                List Items for Donation <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+              <span className="inline-flex items-center text-sm font-extrabold text-[#059669] gap-1.5 group-hover:gap-2.5 transition-all">
+                List Items Now <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
 
-            <div className="bg-[#F8FAFC] rounded-3xl p-8 border border-gray-100 hover:border-[#07549A]/30 hover:shadow-lg transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#EAF3FF] to-[#D5E7FF] text-[#07549A] flex items-center justify-center mb-6 ring-1 ring-[#BFDBFE]/60 shadow-xs group-hover:scale-105 transition-transform">
-                <IndianRupee className="w-7 h-7" />
+            <Link
+              to="/campaigns"
+              className="sx-card rounded-3xl p-8 flex flex-col justify-between group relative overflow-hidden"
+            >
+              <div>
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#07549A] to-[#0B1F33] text-white flex items-center justify-center mb-6 shadow-lg shadow-blue-950/15 group-hover:scale-105 group-hover:rotate-3 transition-transform">
+                  <IndianRupee className="w-7 h-7" />
+                </div>
+                <span className="text-[10px] font-extrabold text-[#07549A] uppercase tracking-widest">Section 80G Certified</span>
+                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2.5">Fund Active Campaigns</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  Contribute securely via Razorpay with instant SHA-256 verified 80G PDF receipts emailed straight to your inbox.
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-[#101828] mb-2">Support Active Campaigns</h3>
-              <p className="text-sm text-[#64748B] leading-relaxed mb-6">
-                Contribute funds to vetted causes with 100% financial transparency and instant Section 80G tax receipts.
-              </p>
-              <Link
-                to="/campaigns"
-                className="inline-flex items-center text-sm font-bold text-[#07549A] hover:text-[#003B64] gap-1.5"
-              >
-                Explore Active Campaigns <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+              <span className="inline-flex items-center text-sm font-extrabold text-[#07549A] gap-1.5 group-hover:gap-2.5 transition-all">
+                Explore Campaigns <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
 
-            <div className="bg-[#F8FAFC] rounded-3xl p-8 border border-gray-100 hover:border-[#55E6C1]/30 hover:shadow-lg transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F0FDF4] to-[#DCFCE7] text-[#0F766E] flex items-center justify-center mb-6 ring-1 ring-[#99F6E4]/60 shadow-xs group-hover:scale-105 transition-transform">
-                <MapPin className="w-7 h-7" />
+            <Link
+              to="/ngo-locator"
+              className="sx-card sx-card-emerald rounded-3xl p-8 flex flex-col justify-between group"
+            >
+              <div>
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F766E] to-[#07549A] text-white flex items-center justify-center mb-6 shadow-lg shadow-teal-950/15 group-hover:scale-105 group-hover:rotate-3 transition-transform">
+                  <MapPin className="w-7 h-7" />
+                </div>
+                <span className="text-[10px] font-extrabold text-teal-700 uppercase tracking-widest">Pan-India Radar</span>
+                <h3 className="text-xl font-black text-[#0B1F33] mt-1 mb-2.5">Discover Nearby NGOs</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  Explore grassroots shelters and verified non-profits across metros and tier-2 cities on our live interactive map.
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-[#101828] mb-2">Discover Nearby NGOs</h3>
-              <p className="text-sm text-[#64748B] leading-relaxed mb-6">
-                Find grassroots initiatives across Delhi, Mumbai, Bengaluru, and tier-2 cities on our interactive map.
-              </p>
-              <Link
-                to="/ngo-locator"
-                className="inline-flex items-center text-sm font-bold text-teal-600 hover:text-teal-800 gap-1.5"
-              >
-                Open Interactive Map <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+              <span className="inline-flex items-center text-sm font-extrabold text-teal-700 gap-1.5 group-hover:gap-2.5 transition-all">
+                Open Locator Map <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 3. URGENT DONATION REQUIREMENTS */}
-      <section className="py-16 bg-[#F7F9FC]">
+      <section className="py-20 bg-[#F4F7FB] sx-dot-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
             <div>
-              <span className="text-xs font-bold text-rose-600 uppercase tracking-wider bg-rose-50 px-3 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-rose-700 uppercase tracking-widest bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
                 Time Sensitive
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828] mt-2">
+              <h2 className="text-2xl sm:text-4xl font-black text-[#0B1F33] tracking-tight mt-2.5">
                 Urgent Needs from Verified Shelters
               </h2>
             </div>
             <Link
               to="/ngos"
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#07549A] hover:underline"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#07549A] hover:border-[#07549A]/40 hover:shadow-xs transition"
             >
-              View all requirements <ArrowRight className="w-4 h-4" />
+              <span>View all requirements</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {urgentRequirements.map((req) => (
-              <div
-                key={req._id}
-                className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex justify-between items-start mb-3">
-                    <span className="text-xs font-semibold px-2.5 py-1 bg-gray-100 text-gray-700 rounded-full">
-                      {req.category}
-                    </span>
-                    <StatusBadge status={req.urgency} />
+            {loading && urgentRequirements.length === 0 &&
+              [1, 2, 3, 4].map((n) => (
+                <div key={n} className="bg-white rounded-3xl p-6 border border-slate-200 h-56 animate-pulse" />
+              ))}
+            {urgentRequirements.map((req) => {
+              const pct = req.quantityRequired
+                ? Math.min(100, Math.round((req.quantityFulfilled / req.quantityRequired) * 100))
+                : 0;
+              return (
+                <div
+                  key={req._id}
+                  className="sx-card rounded-3xl p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex justify-between items-start gap-2 mb-3">
+                      <span className="text-[11px] font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-full">
+                        {req.category}
+                      </span>
+                      <StatusBadge status={req.urgency} />
+                    </div>
+                    <h4 className="font-extrabold text-base text-[#0B1F33] line-clamp-2 mb-2">
+                      {req.title}
+                    </h4>
+                    <p className="text-xs text-slate-500 line-clamp-2 mb-4 leading-relaxed">
+                      {req.description}
+                    </p>
                   </div>
-                  <h4 className="font-bold text-base text-[#101828] line-clamp-2 mb-2">
-                    {req.title}
-                  </h4>
-                  <p className="text-xs text-[#64748B] line-clamp-2 mb-4">
-                    {req.description}
-                  </p>
-                </div>
 
-                <div>
-                  <div className="text-xs font-medium text-gray-500 mb-1 flex justify-between">
-                    <span>Fulfilled</span>
-                    <span className="font-bold text-gray-800">
-                      {req.quantityFulfilled} / {req.quantityRequired} {req.unit || 'units'}
-                    </span>
-                  </div>
-                  <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-4">
-                    <div
-                      className="h-full bg-[#00B98B] rounded-full"
-                      style={{
-                        width: `${Math.min(100, Math.round((req.quantityFulfilled / req.quantityRequired) * 100))}%`,
-                      }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between text-xs pt-3 border-t border-gray-100">
-                    <span className="text-gray-500 flex items-center gap-1 truncate max-w-[140px]">
-                      <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                      {req.city}
-                    </span>
-                    <Link
-                      to="/donor/donate-items"
-                      className="font-bold text-[#07549A] hover:underline"
-                    >
-                      Fulfill Need →
-                    </Link>
+                  <div>
+                    <div className="text-xs font-semibold text-slate-500 mb-1.5 flex justify-between">
+                      <span>Fulfilled</span>
+                      <span className="font-extrabold text-[#0B1F33] tabular-nums">
+                        {req.quantityFulfilled} / {req.quantityRequired} {req.unit || 'units'}
+                      </span>
+                    </div>
+                    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+                      <div
+                        className="h-full sx-progress-fill rounded-full transition-all duration-700"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between text-xs pt-3 border-t border-slate-100">
+                      <span className="text-slate-500 font-medium flex items-center gap-1 truncate max-w-[130px]">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                        {req.city}
+                      </span>
+                      <Link
+                        to="/donor/donate-items"
+                        className="font-extrabold text-[#07549A] hover:text-[#059669] transition-colors"
+                      >
+                        Fulfill Need →
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 4. ACTIVE FUNDRAISING CAMPAIGNS */}
-      <section className="py-16 bg-white border-y border-[#E5EAF0]">
+      {/* 4. FEATURED IMPACT CAMPAIGNS */}
+      <section className="py-20 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
             <div>
-              <span className="text-xs font-bold text-[#07549A] uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#07549A] uppercase tracking-widest bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+                <ShieldCheck className="w-3.5 h-3.5" />
                 Verified Fundraisers
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828] mt-2">
+              <h2 className="text-2xl sm:text-4xl font-black text-[#0B1F33] tracking-tight mt-2.5">
                 Featured Impact Campaigns
               </h2>
             </div>
             <Link
               to="/campaigns"
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#07549A] hover:underline"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#07549A] hover:bg-sky-50 hover:border-sky-200 transition"
             >
-              Browse all campaigns <ArrowRight className="w-4 h-4" />
+              <span>Browse all campaigns</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {activeCampaigns.map((camp) => (
               <div
                 key={camp._id}
-                className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-xs hover:shadow-xl transition-all flex flex-col group"
+                className="sx-card rounded-3xl overflow-hidden flex flex-col group"
               >
-                <div className="h-48 overflow-hidden relative">
+                <div className="h-52 overflow-hidden relative bg-slate-100">
                   <img
                     src={
                       camp.images?.[0] ||
                       'https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&fit=crop'
                     }
                     alt={camp.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/65 via-transparent to-transparent" />
                   <div className="absolute top-3 left-3">
-                    <span className="bg-black/60 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full">
+                    <span className="bg-[#0B1F33]/75 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold px-3 py-1 rounded-full">
                       {camp.causeCategory}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[11px] font-bold">
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="truncate max-w-[180px]">{camp.ngoId?.organizationName || 'Verified NGO'}</span>
+                    </span>
+                    <span className="bg-emerald-500/90 text-white px-2 py-0.5 rounded-full text-[10px]">
+                      80G Eligible
                     </span>
                   </div>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-1.5 text-xs text-[#64748B] mb-2">
-                      <ShieldCheck className="w-4 h-4 text-[#00B98B]" />
-                      <span className="font-semibold text-gray-800">
-                        {camp.ngoId?.organizationName || 'Verified NGO'}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-lg text-[#101828] mb-2 line-clamp-2">
+                    <h3 className="font-black text-lg text-[#0B1F33] mb-2 line-clamp-2 group-hover:text-[#07549A] transition-colors">
                       {camp.title}
                     </h3>
-                    <p className="text-xs text-[#64748B] line-clamp-2 mb-4">
+                    <p className="text-xs text-slate-600 line-clamp-2 mb-5 leading-relaxed">
                       {camp.description}
                     </p>
                   </div>
@@ -437,33 +529,33 @@ export const LandingPage = () => {
                   <div>
                     <div className="flex justify-between items-baseline mb-2">
                       <div>
-                        <span className="text-xl font-black text-[#101828]">
+                        <span className="text-xl font-black text-[#0B1F33] tabular-nums">
                           ₹{(camp.amountRaised || 0).toLocaleString('en-IN')}
                         </span>
-                        <span className="text-xs text-gray-500 ml-1">
-                          raised of ₹{(camp.goalAmount || 0).toLocaleString('en-IN')}
+                        <span className="text-xs text-slate-500 ml-1 tabular-nums">
+                          of ₹{(camp.goalAmount || 0).toLocaleString('en-IN')}
                         </span>
                       </div>
-                      <span className="text-xs font-bold text-[#00B98B]">
+                      <span className="text-xs font-extrabold text-[#059669] tabular-nums">
                         {camp.progressPercentage || 0}%
                       </span>
                     </div>
 
-                    <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden mb-5">
+                    <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-5">
                       <div
-                        className="h-full bg-gradient-to-r from-[#07549A] to-[#00B98B] rounded-full"
-                        style={{ width: `${camp.progressPercentage || 0}%` }}
+                        className="h-full sx-progress-fill rounded-full transition-all duration-700"
+                        style={{ width: `${Math.min(100, camp.progressPercentage || 0)}%` }}
                       />
                     </div>
 
-                    <div className="flex items-center justify-between pt-2">
-                      <span className="text-xs text-gray-500 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-gray-400" />
+                    <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                      <span className="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-slate-400" />
                         {camp.daysLeft || 30} days left
                       </span>
                       <Link
                         to={`/campaigns/${camp._id}`}
-                        className="px-4 py-2 bg-[#07549A] hover:bg-[#003B64] text-white text-xs font-bold rounded-xl shadow-xs transition"
+                        className="sx-shimmer-btn px-4 py-2 bg-[#07549A] hover:bg-[#0B1F33] text-white text-xs font-extrabold rounded-xl shadow-sm transition-colors"
                       >
                         Donate Now
                       </Link>
@@ -476,18 +568,19 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 5. FEATURED VERIFIED NGOS */}
-      <section className="py-16 bg-[#F7F9FC]">
+      {/* 5. FEATURED VERIFIED ORGANIZATIONS */}
+      <section className="py-20 bg-[#F4F7FB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-[#00B98B] uppercase tracking-wider bg-emerald-50 px-3 py-1 rounded-full">
-              Trust & Transparency
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#059669] uppercase tracking-widest bg-emerald-50 border border-emerald-200 px-3.5 py-1 rounded-full">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Trust &amp; Transparency
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828] mt-2">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0B1F33] tracking-tight mt-3">
               Featured Verified Organizations
             </h2>
-            <p className="text-sm text-[#64748B] mt-2">
-              Every NGO partner undergoes strict background checks, registration audits, and financial validation.
+            <p className="text-sm sm:text-base text-slate-600 mt-2">
+              Every partner NGO passes background checks, registration audits, and financial compliance validation.
             </p>
           </div>
 
@@ -495,35 +588,40 @@ export const LandingPage = () => {
             {featuredNgos.map((ngo) => (
               <div
                 key={ngo._id}
-                className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs hover:shadow-md transition flex flex-col justify-between"
+                className="sx-card sx-card-emerald rounded-3xl p-6 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <img
-                      src={
-                        ngo.logo ||
-                        'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=100&fit=crop'
-                      }
-                      alt={ngo.organizationName}
-                      className="w-12 h-12 rounded-2xl object-cover border border-gray-100"
-                    />
-                    <div>
-                      <h4 className="font-bold text-sm text-[#101828] line-clamp-1">
+                    <div className="relative shrink-0">
+                      <img
+                        src={
+                          ngo.logo ||
+                          'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=100&fit=crop'
+                        }
+                        alt={ngo.organizationName}
+                        className="w-12 h-12 rounded-2xl object-cover border border-slate-200"
+                      />
+                      <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#059669] ring-2 ring-white flex items-center justify-center">
+                        <CheckCircle2 className="w-2.5 h-2.5 text-white" />
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-extrabold text-sm text-[#0B1F33] line-clamp-1 group-hover:text-[#07549A] transition-colors">
                         {ngo.organizationName}
                       </h4>
-                      <div className="flex items-center gap-1 text-[11px] text-emerald-600 font-semibold">
-                        <ShieldCheck className="w-3.5 h-3.5" /> Verified NGO
+                      <div className="flex items-center gap-1 text-[11px] text-[#059669] font-bold">
+                        Verified Partner
                       </div>
                     </div>
                   </div>
-                  <p className="text-xs text-[#64748B] line-clamp-3 mb-4">
+                  <p className="text-xs text-slate-600 line-clamp-3 mb-4 leading-relaxed">
                     {ngo.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {(ngo.causeCategories || []).slice(0, 2).map((cat, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] font-semibold bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full"
+                        className="text-[10px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full"
                       >
                         {cat}
                       </span>
@@ -531,16 +629,16 @@ export const LandingPage = () => {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                  <span className="text-gray-500 flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-gray-400" />
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span className="text-slate-500 font-medium flex items-center gap-1 truncate max-w-[120px]">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     {ngo.city}
                   </span>
                   <Link
                     to={`/ngos/${ngo._id}`}
-                    className="font-bold text-[#07549A] hover:underline"
+                    className="font-extrabold text-[#07549A] hover:text-[#059669] transition-colors"
                   >
-                    View Profile →
+                    Profile →
                   </Link>
                 </div>
               </div>
@@ -550,14 +648,14 @@ export const LandingPage = () => {
       </section>
 
       {/* 6. BROWSE BY CATEGORY */}
-      <section className="py-16 bg-white border-t border-[#E5EAF0]">
+      <section className="py-20 bg-white border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828]">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0B1F33] tracking-tight">
               Browse Donations by Need Category
             </h2>
-            <p className="text-sm text-[#64748B] mt-2">
-              Filter requirements and campaigns based on your passion.
+            <p className="text-sm text-slate-600 mt-2">
+              Jump directly to causes aligned with what you want to share.
             </p>
           </div>
 
@@ -568,14 +666,18 @@ export const LandingPage = () => {
                 <Link
                   key={idx}
                   to={`/ngos?cause=${encodeURIComponent(cat.name)}`}
-                  className="bg-white hover:bg-[#F8FAFC] border border-[#DFE7F0] hover:border-[#07549A]/40 hover:shadow-md rounded-2xl p-5 text-center transition-all group flex flex-col items-center justify-between hover:-translate-y-1"
+                  className="sx-card rounded-2xl p-5 text-center group flex flex-col items-center justify-between"
                 >
-                  <div className={`w-12 h-12 rounded-2xl ${cat.color} ring-1 flex items-center justify-center mb-3 shadow-xs group-hover:scale-110 transition-transform`}>
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${cat.color} ring-1 flex items-center justify-center mb-3 shadow-xs group-hover:scale-110 transition-transform`}>
                     <IconComponent className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm text-[#101828] group-hover:text-[#07549A] transition-colors mb-0.5">{cat.name}</h4>
-                    <span className="inline-block text-[11px] font-semibold text-[#64748B] bg-slate-100 px-2 py-0.5 rounded-full">{cat.count}</span>
+                    <h4 className="font-extrabold text-sm text-[#0B1F33] group-hover:text-[#07549A] transition-colors mb-1">
+                      {cat.name}
+                    </h4>
+                    <span className="inline-block text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                      {cat.count}
+                    </span>
                   </div>
                 </Link>
               );
@@ -584,83 +686,95 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 7. HOW IT WORKS */}
-      <section className="py-20 bg-gradient-to-br from-[#003B64] to-[#07549A] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
-            Transparent, Direct, and Trustworthy
+      {/* 7. HOW SERVEX WORKS (Midnight Navy Architecture Section) */}
+      <section className="relative overflow-hidden py-24 bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#102A43] text-white">
+        <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300 uppercase tracking-widest bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 rounded-full mb-4">
+            End-to-End Traceability
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
+            Transparent, Direct, and{' '}
+            <span className="sx-gradient-text-dark">Verified.</span>
           </h2>
-          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-14">
-            Every step is tracked digitally from listing to doorstep pickup and 80G tax receipt issuance.
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-14">
+            Every rupee and physical item is digitally tracked from listing through doorstep pickup to your SHA-256 signed 80G tax receipt.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/10 text-left">
-              <span className="w-10 h-10 rounded-xl bg-[#00B98B] font-black text-lg flex items-center justify-center text-white mb-6">
-                1
-              </span>
-              <h3 className="text-xl font-bold mb-2">Discover & Choose</h3>
-              <p className="text-sm text-slate-200 leading-relaxed">
-                Filter verified NGOs by your city or explore active fundraisers with clear budgets and goals.
-              </p>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/10 text-left">
-              <span className="w-10 h-10 rounded-xl bg-[#55E6C1] font-black text-lg flex items-center justify-center text-[#003B64] mb-6">
-                2
-              </span>
-              <h3 className="text-xl font-bold mb-2">Donate or List Items</h3>
-              <p className="text-sm text-slate-200 leading-relaxed">
-                Make instantaneous secure UPI/Card payments, or list physical items for verified NGO volunteer pickup.
-              </p>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/10 text-left">
-              <span className="w-10 h-10 rounded-xl bg-white font-black text-lg flex items-center justify-center text-[#07549A] mb-6">
-                3
-              </span>
-              <h3 className="text-xl font-bold mb-2">Track Verified Impact</h3>
-              <p className="text-sm text-slate-200 leading-relaxed">
-                Receive proof of receipt, view lives touched metrics, and download Section 80G compliant tax exemption receipts.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 text-left">
+            {[
+              {
+                step: '01',
+                title: 'Discover & Verify',
+                desc: 'Filter DARPAN-verified NGOs by city or explore active fundraisers with transparent goals, budgets, and live progress.',
+                accent: 'from-emerald-500 to-teal-500 text-white',
+              },
+              {
+                step: '02',
+                title: 'Donate or List Items',
+                desc: 'Contribute securely via Razorpay UPI/Cards, or list surplus goods — your address stays masked until you approve pickup.',
+                accent: 'from-[#07549A] to-sky-500 text-white',
+              },
+              {
+                step: '03',
+                title: 'Instant 80G & Impact',
+                desc: 'Receive an automated Section 80G PDF receipt by email with digital verification seal, and track your Impact Score.',
+                accent: 'from-white to-slate-200 text-[#0B1F33]',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="sx-glass-dark rounded-3xl p-8 hover:border-emerald-400/40 hover:-translate-y-1 transition-all"
+              >
+                <span className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${item.accent} font-black text-sm flex items-center justify-center mb-6 shadow-md font-mono`}>
+                  {item.step}
+                </span>
+                <h3 className="text-xl font-black text-white mb-2.5">{item.title}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 8. FAQ ACCORDION */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white border-b border-slate-200/80">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828]">
+            <span className="text-[11px] font-extrabold text-[#07549A] uppercase tracking-widest bg-sky-50 border border-sky-200 px-3.5 py-1 rounded-full">
+              Common Questions
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0B1F33] tracking-tight mt-3">
               Frequently Asked Questions
             </h2>
-            <p className="text-sm text-[#64748B] mt-2">
-              Everything you need to know about donating goods and funds on ServeX.
-            </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {faqs.map((faq, index) => {
               const isOpen = faqOpen === index;
               return (
                 <div
                   key={index}
-                  className="border border-[#E5EAF0] rounded-2xl overflow-hidden transition"
+                  className={`border rounded-2xl overflow-hidden transition-all ${
+                    isOpen ? 'border-[#07549A]/35 shadow-sm bg-slate-50/60' : 'border-slate-200 bg-white hover:border-slate-300'
+                  }`}
                 >
                   <button
+                    type="button"
                     onClick={() => setFaqOpen(isOpen ? null : index)}
-                    className="w-full px-6 py-4 text-left flex justify-between items-center font-bold text-sm text-[#101828] hover:bg-gray-50 transition"
+                    className="w-full px-6 py-4.5 text-left flex justify-between items-center gap-4 font-extrabold text-sm text-[#0B1F33] cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-gray-400 transition-transform ${
-                        isOpen ? 'rotate-180 text-[#07549A]' : ''
+                      className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#07549A]' : 'text-slate-400'
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#64748B] leading-relaxed border-t border-gray-100 bg-gray-50/50">
+                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 animate-in fade-in duration-200">
                       {faq.a}
                     </div>
                   )}
@@ -671,63 +785,60 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* 9. FINAL CTA BANNER */}
-      <section className="py-16 bg-[#F7F9FC]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-[#07549A] to-[#00B98B] rounded-3xl p-10 sm:p-14 text-white text-center shadow-xl relative overflow-hidden">
-            <h2 className="text-3xl sm:text-4xl font-extrabold mb-4">
-              Ready to Be the Unsung Hero?
-            </h2>
-            <p className="text-sm sm:text-base text-slate-100 max-w-xl mx-auto mb-8">
-              Join thousands of donors across India making verified grassroots impact today.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              {isAuthenticated ? (
-                <>
-                  <Link
-                    to={
-                      user?.role === 'ngo'
-                        ? '/ngo/dashboard'
-                        : user?.role === 'admin'
-                        ? '/admin/dashboard'
-                        : '/donor/dashboard'
-                    }
-                    className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#07549A] hover:bg-gray-50 font-bold text-sm rounded-full shadow-md hover:shadow-lg transition inline-flex items-center justify-center gap-2"
-                  >
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>
-                      {user?.role === 'ngo'
-                        ? 'Open NGO Portal'
-                        : user?.role === 'admin'
-                        ? 'Admin Console'
-                        : 'Open Donor Dashboard'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    to="/campaigns"
-                    className="w-full sm:w-auto px-8 py-3.5 bg-black/20 hover:bg-black/30 border border-white/30 text-white font-bold text-sm rounded-full transition inline-flex items-center justify-center gap-2"
-                  >
-                    <Heart className="w-4 h-4 text-emerald-300 fill-emerald-300" />
-                    <span>Explore Campaigns</span>
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <Link
-                    to="/register"
-                    className="w-full sm:w-auto px-8 py-3.5 bg-white text-[#07549A] font-bold text-sm rounded-full shadow-md hover:bg-gray-50 transition"
-                  >
-                    Create Free Donor Account
-                  </Link>
-                  <Link
-                    to="/register"
-                    className="w-full sm:w-auto px-8 py-3.5 bg-black/20 hover:bg-black/30 border border-white/30 text-white font-bold text-sm rounded-full transition"
-                  >
-                    Register Your NGO
-                  </Link>
-                </>
-              )}
+      {/* 9. FINAL EXECUTIVE CTA BANNER */}
+      <section className="py-20 bg-[#F4F7FB]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#0B1F33] via-[#07549A] to-[#059669] rounded-[2rem] p-10 sm:p-16 text-white text-center shadow-2xl shadow-slate-900/20">
+            <div className="absolute inset-0 sx-hero-grid opacity-40 pointer-events-none" />
+            <div className="absolute -top-20 -right-20 w-72 h-72 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider mb-4">
+                <Heart className="w-3.5 h-3.5 text-emerald-300 fill-emerald-300" />
+                Join the Movement
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
+                Ready to Be the Unsung Hero?
+              </h2>
+              <p className="text-sm sm:text-base text-slate-100/90 max-w-xl mx-auto mb-9 leading-relaxed">
+                Join generous donors and verified NGOs across India driving measurable, transparent impact every single day.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                {isAuthenticated ? (
+                  <>
+                    <Link
+                      to={dashboardPath}
+                      className="sx-shimmer-btn w-full sm:w-auto px-8 py-4 bg-white text-[#0B1F33] hover:bg-slate-50 font-extrabold text-sm rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2"
+                    >
+                      <LayoutDashboard className="w-4 h-4 text-[#07549A]" />
+                      <span>Open My Workspace</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      to="/campaigns"
+                      className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm rounded-2xl backdrop-blur-md transition inline-flex items-center justify-center gap-2"
+                    >
+                      <span>Explore Campaigns</span>
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to="/register"
+                      className="sx-shimmer-btn w-full sm:w-auto px-8 py-4 bg-white text-[#0B1F33] hover:bg-slate-50 font-extrabold text-sm rounded-2xl shadow-lg transition inline-flex items-center justify-center gap-2"
+                    >
+                      <span>Create Free Donor Account</span>
+                      <ArrowRight className="w-4 h-4 text-[#059669]" />
+                    </Link>
+                    <Link
+                      to="/register"
+                      className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm rounded-2xl backdrop-blur-md transition"
+                    >
+                      Register Your NGO
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>

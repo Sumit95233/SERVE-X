@@ -330,7 +330,7 @@ export const NgoLocatorPage = () => {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-bold text-[#00B98B] bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 border border-emerald-200">
+                <span className="text-xs font-bold text-[#059669] bg-emerald-50 px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 border border-emerald-200">
                   <Globe className="w-3.5 h-3.5" /> All-India Network
                 </span>
                 <span className="text-xs text-gray-500 font-medium">

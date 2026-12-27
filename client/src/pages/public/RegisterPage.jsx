@@ -213,7 +213,7 @@ export const RegisterPage = () => {
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#07549A]/95 via-[#07549A]/75 to-[#07549A]/50" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07549A]/70 via-transparent to-[#00B98B]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07549A]/70 via-transparent to-[#059669]/30" />
 
         {/* Top Header Branding */}
         <div className="relative z-10 flex items-center justify-between">
@@ -222,7 +222,7 @@ export const RegisterPage = () => {
               <Heart className="w-6 h-6 text-white fill-white" />
             </div>
             <span className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Serve<span className="text-[#00B98B]">X</span>
+              Serve<span className="text-[#059669]">X</span>
             </span>
           </Link>
           <span className="text-xs font-semibold px-3 py-1 bg-white/15 backdrop-blur-md rounded-full text-white/90 border border-white/20">
@@ -232,8 +232,8 @@ export const RegisterPage = () => {
 
         {/* Center Emotional Storytelling */}
         <div className="relative z-10 my-10 lg:my-auto max-w-lg">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#00B98B]/30 backdrop-blur-md border border-[#00B98B]/40 rounded-full text-xs font-bold text-[#E6FFFA] uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#00B98B]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#059669]/30 backdrop-blur-md border border-[#059669]/40 rounded-full text-xs font-bold text-[#E6FFFA] uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
             Make a Tangible Difference
           </div>
 
@@ -259,7 +259,7 @@ export const RegisterPage = () => {
                   key={idx}
                   onClick={() => setActiveQuoteIdx(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    activeQuoteIdx === idx ? 'w-6 bg-[#00B98B]' : 'w-2 bg-white/30 hover:bg-white/50'
+                    activeQuoteIdx === idx ? 'w-6 bg-[#059669]' : 'w-2 bg-white/30 hover:bg-white/50'
                   }`}
                   aria-label={`Show quote ${idx + 1}`}
                 />
@@ -306,7 +306,7 @@ export const RegisterPage = () => {
           {/* Success Overlay Modal */}
           {registrationSuccess ? (
             <div className="bg-white rounded-3xl p-8 border border-emerald-200 shadow-xl text-center">
-              <div className="w-16 h-16 bg-emerald-50 text-[#00B98B] rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-emerald-50 text-[#059669] rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h2 className="text-2xl font-black text-[#101828] mb-2">
@@ -317,7 +317,7 @@ export const RegisterPage = () => {
               </p>
               <button
                 onClick={() => navigate(registrationSuccess.target, { replace: true })}
-                className="w-full py-3.5 bg-[#07549A] hover:bg-[#003B64] text-white font-bold text-sm rounded-xl shadow-sm transition"
+                className="w-full py-3.5 bg-[#07549A] hover:bg-[#0B1F33] text-white font-bold text-sm rounded-xl shadow-sm transition"
               >
                 Proceed to Dashboard
               </button>
@@ -360,7 +360,7 @@ export const RegisterPage = () => {
                     onClick={() => setAccountType('ngo')}
                     className={`flex flex-col items-center justify-center py-3 px-2 rounded-xl transition-all ${
                       accountType === 'ngo'
-                        ? 'bg-white text-[#00B98B] shadow-sm font-bold ring-1 ring-black/5'
+                        ? 'bg-white text-[#059669] shadow-sm font-bold ring-1 ring-black/5'
                         : 'text-[#64748B] hover:text-[#101828] font-semibold'
                     }`}
                   >
@@ -481,7 +481,7 @@ export const RegisterPage = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 px-4 bg-[#07549A] hover:bg-[#003B64] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 mt-4"
+                    className="w-full py-3.5 px-4 bg-[#07549A] hover:bg-[#0B1F33] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 mt-4"
                   >
                     {loading ? (
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -514,7 +514,7 @@ export const RegisterPage = () => {
                         onChange={(e) => setNgoForm({ ...ngoForm, organizationName: e.target.value })}
                         placeholder="e.g. Robin Hood Army"
                         required
-                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B98B]/20 focus:border-[#00B98B]"
+                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
                       />
                     </div>
 
@@ -528,7 +528,7 @@ export const RegisterPage = () => {
                         onChange={(e) => setNgoForm({ ...ngoForm, registrationNumber: e.target.value })}
                         placeholder="e.g. DL-12345/2020"
                         required
-                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B98B]/20 focus:border-[#00B98B]"
+                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
                       />
                     </div>
                   </div>
@@ -544,7 +544,7 @@ export const RegisterPage = () => {
                         onChange={(e) => setNgoForm({ ...ngoForm, contactPerson: e.target.value })}
                         placeholder="Coordinator name"
                         required
-                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B98B]/20 focus:border-[#00B98B]"
+                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
                       />
                     </div>
 
@@ -558,7 +558,7 @@ export const RegisterPage = () => {
                         onChange={(e) => setNgoForm({ ...ngoForm, email: e.target.value })}
                         placeholder="contact@ngo.org"
                         required
-                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B98B]/20 focus:border-[#00B98B]"
+                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
                       />
                     </div>
 
@@ -572,7 +572,7 @@ export const RegisterPage = () => {
                         onChange={(e) => setNgoForm({ ...ngoForm, phone: e.target.value })}
                         placeholder="9876543210"
                         required
-                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B98B]/20 focus:border-[#00B98B]"
+                        className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
                       />
                     </div>
                   </div>
@@ -587,7 +587,7 @@ export const RegisterPage = () => {
                       onChange={(e) => setNgoForm({ ...ngoForm, address: e.target.value })}
                       placeholder="Office building, street, locality"
                       required
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B98B]/20 focus:border-[#00B98B]"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
                     />
                   </div>
 
@@ -641,7 +641,7 @@ export const RegisterPage = () => {
                             onClick={() => handleCauseToggle(c)}
                             className={`px-2.5 py-1 text-xs rounded-lg font-semibold transition ${
                               selected
-                                ? 'bg-[#00B98B] text-white'
+                                ? 'bg-[#059669] text-white'
                                 : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-100'
                             }`}
                           >
@@ -662,7 +662,7 @@ export const RegisterPage = () => {
                       onChange={(e) => setNgoForm({ ...ngoForm, description: e.target.value })}
                       placeholder="Briefly describe your organization's mission and operations (min 20 characters)..."
                       required
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B98B]/20"
+                      className="w-full px-3 py-2 text-sm bg-white border border-[#D0D5DD] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#059669]/20"
                     />
                   </div>
 
@@ -694,7 +694,7 @@ export const RegisterPage = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 px-4 bg-[#00B98B] hover:bg-[#009E77] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 mt-4"
+                    className="w-full py-3.5 px-4 bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm rounded-xl shadow-sm hover:shadow-md transition active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2 mt-4"
                   >
                     {loading ? (
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />

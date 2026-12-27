@@ -47,18 +47,23 @@ export const DonorImpactPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F9FC] py-10">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
-          <span className="text-xs font-bold text-[#07549A] uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full">
-            Impact Verification
-          </span>
-          <h1 className="text-3xl font-extrabold text-[#101828] mt-2 mb-2">
-            Your Personal Impact Roadmap
-          </h1>
-          <p className="text-sm text-[#64748B]">
-            Transparent accountability for every rupee donated and physical item rehomed.
-          </p>
+    <div className="min-h-screen bg-[#F4F7FB] py-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white p-7 sm:p-8 border border-white/10 shadow-xl sx-fade-up">
+          <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
+          <div className="absolute -top-20 right-0 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+          <div className="relative z-10">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300 uppercase tracking-widest bg-emerald-500/15 border border-emerald-400/35 px-3 py-1 rounded-full">
+              <Sparkles className="w-3.5 h-3.5" />
+              Impact Verification
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mt-3 mb-2">
+              Your Personal Impact <span className="sx-gradient-text-dark">Roadmap</span>
+            </h1>
+            <p className="text-sm text-slate-300 max-w-2xl">
+              Transparent accountability for every rupee donated and physical item rehomed with verified NGOs.
+            </p>
+          </div>
         </div>
 
         <ImpactScoreCard
@@ -68,43 +73,43 @@ export const DonorImpactPage = () => {
         />
 
         {/* Milestones Roadmap */}
-        <div className="bg-white rounded-3xl p-8 border border-[#E5EAF0] shadow-xs">
-          <h3 className="text-lg font-bold text-[#101828] mb-6 flex items-center gap-2">
-            <Award className="w-5 h-5 text-[#00B98B]" />
+        <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-sm sx-fade-up sx-delay-2">
+          <h3 className="text-lg font-black text-[#0B1F33] mb-6 flex items-center gap-2">
+            <Award className="w-5 h-5 text-[#059669]" />
             Philanthropic Milestones
           </h3>
 
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {milestones.map((m, idx) => (
               <div
                 key={idx}
-                className={`p-5 rounded-2xl border flex items-center justify-between transition ${
+                className={`p-5 rounded-2xl border flex items-center justify-between gap-4 transition-all ${
                   m.achieved
-                    ? 'bg-emerald-50/50 border-emerald-200'
-                    : 'bg-gray-50 border-gray-100 opacity-60'
+                    ? 'bg-emerald-50/60 border-emerald-200 hover:shadow-sm'
+                    : 'bg-slate-50 border-slate-200/70 opacity-75'
                 }`}
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 min-w-0">
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${
+                    className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm ${
                       m.achieved
-                        ? 'bg-emerald-500 text-white'
-                        : 'bg-gray-200 text-gray-500'
+                        ? 'bg-gradient-to-br from-[#059669] to-[#0D9488] text-white shadow-sm'
+                        : 'bg-slate-200 text-slate-600'
                     }`}
                   >
-                    {m.achieved ? <CheckCircle2 className="w-6 h-6" /> : idx + 1}
+                    {m.achieved ? <CheckCircle2 className="w-5 h-5" /> : idx + 1}
                   </div>
-                  <div>
-                    <h4 className="font-bold text-sm text-[#101828]">{m.title}</h4>
-                    <p className="text-xs text-gray-500 mt-0.5">{m.desc}</p>
+                  <div className="min-w-0">
+                    <h4 className="font-extrabold text-sm text-[#0B1F33]">{m.title}</h4>
+                    <p className="text-xs text-slate-500 mt-0.5">{m.desc}</p>
                   </div>
                 </div>
 
                 <span
-                  className={`text-xs font-bold px-3 py-1 rounded-full ${
+                  className={`shrink-0 text-[11px] font-extrabold px-3 py-1 rounded-full ${
                     m.achieved
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-gray-200 text-gray-600'
+                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                      : 'bg-slate-200/80 text-slate-600'
                   }`}
                 >
                   {m.achieved ? 'Achieved' : 'In Progress'}

@@ -169,25 +169,28 @@ export const LeaderboardPage = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-72px)] bg-[#F3F7FB] py-4 sm:py-5 px-4 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
-      <div className="max-w-[1350px] mx-auto space-y-4 w-full max-w-full">
-        {/* 1. COMPACT HERO HEADER & PERIOD FILTERS */}
-        <div className="bg-white rounded-2xl border border-[#DFE7F0] p-4 sm:p-5 shadow-[0_2px_8px_rgba(16,42,67,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAF3FF] border border-[#07549A]/20 text-[#07549A] text-[11px] font-bold uppercase tracking-wider">
-              <Trophy className="w-3.5 h-3.5 text-[#07549A]" />
-              <span>SERVE-X IMPACT LEADERS</span>
+    <div className="min-h-[calc(100vh-72px)] bg-[#F4F7FB] py-5 sm:py-6 px-4 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
+      <div className="max-w-[1350px] mx-auto space-y-5 w-full max-w-full">
+        {/* 1. EXECUTIVE MIDNIGHT HERO HEADER & PERIOD FILTERS */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#071524] via-[#0B1F33] to-[#07549A] text-white rounded-3xl border border-white/10 p-5 sm:p-7 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-5 sx-fade-up">
+          <div className="absolute inset-0 sx-hero-grid opacity-45 pointer-events-none" />
+          <div className="absolute -top-20 right-10 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl pointer-events-none sx-float-slow" />
+
+          <div className="relative z-10 space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider">
+              <Trophy className="w-3.5 h-3.5 text-amber-300" />
+              <span>ServeX Impact Leaders</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#102033] tracking-tight">
-              Champions of Change
+            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              Champions of <span className="sx-gradient-text-dark">Change</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#526780] leading-relaxed max-w-2xl">
-              Every verified contribution helps communities move forward. Together, we create stronger and more hopeful communities.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+              Every verified contribution helps communities move forward. Celebrating India&apos;s most generous change-makers.
             </p>
           </div>
 
           {/* Period Filter Tabs */}
-          <div className="inline-flex p-1 bg-[#F3F7FB] border border-[#DFE7F0] rounded-xl self-start md:self-center shrink-0">
+          <div className="relative z-10 inline-flex p-1 bg-black/25 border border-white/15 backdrop-blur-md rounded-2xl self-start md:self-center shrink-0">
             {[
               { id: 'all_time', label: 'All Time' },
               { id: 'month', label: 'This Month' },
@@ -199,10 +202,10 @@ export const LeaderboardPage = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => handlePeriodChange(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all duration-150 cursor-pointer ${
                     active
-                      ? 'bg-[#07549A] text-white shadow-xs'
-                      : 'text-[#526780] hover:text-[#102033] hover:bg-white/70'
+                      ? 'bg-gradient-to-r from-[#059669] to-[#0D9488] text-white shadow-md'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   {tab.label}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Sparkles, TrendingUp } from 'lucide-react';
+import { Sparkles, Award } from 'lucide-react';
 
 export const ImpactScoreCard = ({ totalMoney = 0, totalItems = 0, completedClaims = 0 }) => {
   // Transparent gamified score calculation:
@@ -7,10 +7,10 @@ export const ImpactScoreCard = ({ totalMoney = 0, totalItems = 0, completedClaim
   const score = Math.max(0, Math.round(totalMoney / 100) + totalItems * 25 + completedClaims * 50);
 
   const getTier = (pts) => {
-    if (pts >= 2500) return { title: 'Legendary Benefactor', next: 2500, isMax: true, tierBadge: 'bg-purple-50 text-purple-700 border-purple-200' };
-    if (pts >= 1000) return { title: 'Platinum Humanitarian', next: 2500, isMax: false, tierBadge: 'bg-purple-50 text-purple-700 border-purple-200' };
+    if (pts >= 2500) return { title: 'Legendary Benefactor', next: 2500, isMax: true, tierBadge: 'bg-purple-500/15 text-purple-700 border-purple-300/70' };
+    if (pts >= 1000) return { title: 'Platinum Humanitarian', next: 2500, isMax: false, tierBadge: 'bg-indigo-50 text-indigo-700 border-indigo-200' };
     if (pts >= 400) return { title: 'Gold Philanthropist', next: 1000, isMax: false, tierBadge: 'bg-amber-50 text-amber-700 border-amber-200' };
-    if (pts >= 100) return { title: 'Silver Change-Maker', next: 400, isMax: false, tierBadge: 'bg-blue-50 text-[#07549A] border-blue-200' };
+    if (pts >= 100) return { title: 'Silver Change-Maker', next: 400, isMax: false, tierBadge: 'bg-sky-50 text-[#07549A] border-sky-200' };
     return { title: 'Bronze Guardian', next: 100, isMax: false, tierBadge: 'bg-emerald-50 text-[#059669] border-emerald-200' };
   };
 
@@ -20,59 +20,59 @@ export const ImpactScoreCard = ({ totalMoney = 0, totalItems = 0, completedClaim
     : Math.min(100, Math.max(0, Math.round((score / tier.next) * 100)));
 
   return (
-    <div className="bg-white border border-[#E1E8F0] rounded-2xl p-6 shadow-[0_2px_8px_rgba(16,42,67,0.03)] hover:shadow-xs transition">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+    <div className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all sx-fade-up sx-delay-1 relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-72 h-40 bg-gradient-to-bl from-emerald-50 via-sky-50/40 to-transparent pointer-events-none" />
+      <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         {/* Left: Score & Tier */}
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-5 h-5 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center ring-1 ring-amber-200">
+          <div className="flex flex-wrap items-center gap-2 mb-2.5">
+            <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-2xs">
               <Sparkles className="w-3.5 h-3.5" />
             </span>
-            <span className="text-xs font-bold text-[#667085] tracking-wider uppercase">
+            <span className="text-[11px] font-extrabold text-slate-500 tracking-widest uppercase">
               Personal Impact Score
             </span>
-            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${tier.tierBadge}`}>
+            <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${tier.tierBadge}`}>
+              <Award className="w-3 h-3" />
               {tier.title}
             </span>
           </div>
 
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl sm:text-4xl font-black text-[#102A43] tracking-tight tabular-nums">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-3xl sm:text-4xl font-black text-[#0B1F33] tracking-tight tabular-nums">
               {score.toLocaleString('en-IN')}
             </span>
-            <span className="text-sm font-bold text-[#059669]">impact points</span>
+            <span className="text-sm font-extrabold text-[#059669]">impact points</span>
           </div>
-          <p className="text-xs text-[#667085] mt-1.5 max-w-lg">
+          <p className="text-xs text-slate-500 mt-1.5 max-w-lg font-medium">
             {score === 0
-              ? 'Start contributing to unlock points and advance through impact ranks.'
-              : 'Points earned: ₹100 = 1 pt • 1 Physical Item = 25 pts • Verified Pickup = 50 pts'}
+              ? 'Start contributing to unlock points and rise through ServeX Humanitarian Ranks.'
+              : '₹100 = 1 pt  •  1 Physical Item = 25 pts  •  Verified Cause = 50 pts'}
           </p>
         </div>
 
         {/* Right: Milestone Progress */}
-        <div className="w-full md:w-80 bg-[#F8FAFC] border border-[#E4E9F0] rounded-2xl p-4 shadow-xs">
-          <div className="flex justify-between items-center text-xs font-bold text-[#101828] mb-1.5">
-            <span className="text-[#667085]">
-              {tier.isMax ? 'Milestone Status' : 'Next Milestone'}
+        <div className="w-full md:w-80 bg-[#0B1F33] text-white rounded-2xl p-4 shadow-lg border border-white/10">
+          <div className="flex justify-between items-center text-xs font-bold mb-2">
+            <span className="text-slate-300">
+              {tier.isMax ? 'Milestone Status' : 'Next Rank Milestone'}
             </span>
-            <span className="font-extrabold text-[#07549A] tabular-nums">
-              {tier.isMax ? 'Maximum Tier' : `${score} / ${tier.next} pts`}
+            <span className="font-extrabold text-emerald-300 tabular-nums font-mono">
+              {tier.isMax ? 'MAX TIER' : `${score} / ${tier.next}`}
             </span>
           </div>
 
-          <div className="w-full h-2.5 bg-[#E4E9F0] rounded-full overflow-hidden">
+          <div className="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#059669] to-[#047857] rounded-full transition-all duration-500 shadow-xs"
+              className="h-full sx-progress-fill rounded-full transition-all duration-700"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
 
-          <div className="flex justify-between items-center text-[11px] text-[#667085] mt-2 font-medium">
-            <span className="font-bold text-[#059669]">Progress: {progressPercent}%</span>
+          <div className="flex justify-between items-center text-[11px] text-slate-300 mt-2 font-medium">
+            <span className="font-bold text-emerald-300">{progressPercent}% complete</span>
             <span>
-              {tier.isMax
-                ? 'Completed — Top rank reached'
-                : `${tier.next - score} pts to next rank`}
+              {tier.isMax ? 'Top rank reached' : `${tier.next - score} pts remaining`}
             </span>
           </div>
         </div>

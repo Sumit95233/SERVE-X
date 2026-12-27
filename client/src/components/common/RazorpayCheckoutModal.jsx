@@ -565,7 +565,7 @@ export const RazorpayCheckoutModal = ({
             type="button"
             onClick={handleExecutePayment}
             disabled={isProcessing}
-            className="w-full py-3.5 bg-gradient-to-r from-[#00B98B] to-[#009E77] hover:from-[#00A37A] hover:to-[#008A68] text-white font-black text-sm rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] disabled:opacity-60"
+            className="sx-shimmer-btn w-full py-3.5 bg-gradient-to-r from-[#059669] to-[#0D9488] hover:from-[#047857] hover:to-[#0F766E] text-white font-black text-sm rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] disabled:opacity-60"
           >
             {isProcessing ? (
               <>

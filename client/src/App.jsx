@@ -69,8 +69,19 @@ const RootAuthRoute = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F8FC]">
-        <div className="w-8 h-8 border-3 border-[#07549A] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0B1F33] text-white relative overflow-hidden">
+        <div className="absolute inset-0 sx-hero-grid opacity-50 pointer-events-none" />
+        <div className="relative z-10 flex flex-col items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#059669] to-[#047857] flex items-center justify-center shadow-lg shadow-emerald-900/40 animate-pulse">
+            <svg className="w-7 h-7 text-white fill-white" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <span className="text-xl font-black tracking-tight">Serve<span className="text-emerald-400">X</span></span>
+          <div className="w-28 h-1 rounded-full bg-white/15 overflow-hidden">
+            <div className="h-full w-1/2 sx-progress-fill rounded-full" />
+          </div>
+        </div>
       </div>
     );
   }
@@ -92,19 +103,34 @@ function App() {
           <Toaster
             position="top-right"
             toastOptions={{
-              duration: 1800,
+              duration: 2400,
               style: {
-                borderRadius: '12px',
+                borderRadius: '14px',
                 fontSize: '13px',
-                fontWeight: '500',
+                fontWeight: '600',
+                background: '#0B1F33',
+                color: '#F8FAFC',
+                border: '1px solid rgba(255,255,255,0.12)',
+                boxShadow: '0 14px 30px rgba(11,31,51,0.22)',
+                padding: '12px 16px',
+              },
+              success: {
+                iconTheme: { primary: '#34D399', secondary: '#0B1F33' },
+              },
+              error: {
+                iconTheme: { primary: '#F87171', secondary: '#0B1F33' },
               },
             }}
           />
           <Suspense
             fallback={
-              <div className="min-h-screen flex flex-col items-center justify-center bg-[#F5F8FC] gap-3">
-                <div className="w-8 h-8 border-3 border-[#07549A] border-t-transparent rounded-full animate-spin" />
-                <span className="text-xs font-semibold text-slate-500">Loading Serve-X...</span>
+              <div className="min-h-screen flex flex-col items-center justify-center bg-[#F4F7FB] gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0B1F33] to-[#07549A] flex items-center justify-center shadow-md animate-pulse">
+                  <svg className="w-5 h-5 text-emerald-400 fill-emerald-400" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                </div>
+                <span className="text-xs font-bold text-[#0B1F33] tracking-wide">Loading ServeX...</span>
               </div>
             }
           >
